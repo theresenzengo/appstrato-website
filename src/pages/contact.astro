@@ -8,7 +8,7 @@ const s = useStrings("en");
   <div class="band">
     <div class="in g2">
       <div>
-        <h1>Start with a 30-minute conversation</h1>
+        <h1>Start with a <span class="hl">30-minute conversation</span></h1>
         <p class="lede">Tell us what's happening: a renewal, an audit letter, an outsourcing decision, AI costs climbing. You'll speak to Steven directly, and you'll leave with at least one thing you can act on, whether or not we work together.</p>
         <div class="row" style="margin-bottom:24px"><a class="btn" href={BOOKINGS_URL} rel="noopener" target="_blank">Book a time with Steven</a><a class="btn ghost" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div>
         <div class="card"><h3>Also find us on</h3><ul><li>UK Government G-Cloud 15 framework</li><li><a href={MARKETPLACE_URL} rel="noopener" target="_blank">Azure Marketplace (365SAMPulse)</a></li>{(LINKEDIN_COMPANY_URL || LINKEDIN_STEVEN_URL) && <li>LinkedIn: {LINKEDIN_COMPANY_URL && <a href={LINKEDIN_COMPANY_URL} rel="noopener" target="_blank">Appstrato</a>}{LINKEDIN_COMPANY_URL && LINKEDIN_STEVEN_URL && ' and '}{LINKEDIN_STEVEN_URL && <a href={LINKEDIN_STEVEN_URL} rel="noopener" target="_blank">Steven's profile</a>}</li>}</ul></div>

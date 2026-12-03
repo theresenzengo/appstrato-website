@@ -18,8 +18,8 @@ import { BOOKINGS_URL } from "../config";
           <img src="/shots/health.jpg" width="1600" height="502" alt="365SAMPulse tenant health matrix: five tenants with health scores, spend trends, waste and the top action for each, such as reclaiming inactive licences." />
         </div>
         <div class="feed" aria-label="Examples of AI agents at work">
-          <div class="agentCard"><span class="ic" aria-hidden="true">↺</span><div><b>Leaver licence agent</b>14 licences from leavers ready to reclaim, about £3,200 a year<br><span class="st wait">Awaiting your approval</span></div></div>
-          <div class="agentCard"><span class="ic" aria-hidden="true">✓</span><div><b>Invoice and asset-count check agent</b>Supplier invoice matched against 1,240 devices<br><span class="st">3 lines flagged for review</span></div></div>
+          <div class="agentCard"><span class="ic" aria-hidden="true">↺</span><div><b>Leaver licence agent</b>14 licences from leavers ready to reclaim, about £<span data-count="3200">3,200</span> a year<br><span class="st wait" data-busy="Checking leavers against Entra ID">Awaiting your approval</span></div></div>
+          <div class="agentCard"><span class="ic" aria-hidden="true">✓</span><div><b>Invoice and asset-count check agent</b>Supplier invoice matched against <span data-count="1240">1,240</span> devices<br><span class="st" data-busy="Matching invoice lines">3 lines flagged for review</span></div></div>
         </div>
         <span class="note">Demo tenant and illustrative agent results</span>
       </div>
@@ -35,7 +35,7 @@ import { BOOKINGS_URL } from "../config";
   <div class="band">
     <div class="in">
       <div class="creds">
-        <div><b>25+ years</b><span>in SAM and ITAM, enterprise and partner side</span></div>
+        <div><b><span data-count="25">25</span>+ years</b><span>in SAM and ITAM, enterprise and partner side</span></div>
         <div><b>ITIL SAM co-author</b><span>Co-wrote the ITIL Software Asset Management practice</span></div>
         <div><b>ISO 19770-1</b><span>Contributor to the international SAM standard</span></div>
         <div><b>FinOps Foundation</b><span>First certified FinOps tool designer</span></div>
@@ -47,7 +47,7 @@ import { BOOKINGS_URL } from "../config";
 
   <div class="band">
     <div class="in">
-      <h2>There is a better way to run ITAM</h2>
+      <h2>There is a <span class="hl">better way</span> to run ITAM</h2>
       <p class="lede">Whether you already have an established SAM or ITAM team or nobody owns it yet, the challenge is the same: software, cloud and AI estates are growing faster than any team can keep up with. We help existing teams get more out of their time, and give organisations without one a way to start: senior expertise at the right moments, the technology you already own working harder, and automation doing the repetitive checks.</p>
       <div class="scroll tableCard">
       <table class="stack">
@@ -66,7 +66,7 @@ import { BOOKINGS_URL } from "../config";
 
   <div class="band dk">
     <div class="in">
-      <h2>Three parts, one practice</h2>
+      <h2>Three parts, <span class="hl">one practice</span></h2>
       <p class="lede">Every engagement combines people, technology and automation. You pay for expertise when you need it, not headcount when you don't.</p>
       <div class="layers">
         <div class="layer"><b>Specialists</b>Fractional strategy, service and technology leads who have run SAM, ITAM and FinOps at enterprise scale. They set direction, negotiate, defend audits and govern your suppliers.</div>
@@ -78,7 +78,7 @@ import { BOOKINGS_URL } from "../config";
 
   <div class="band">
     <div class="in">
-      <h2>Set it up, then keep it running for a fraction of the cost</h2>
+      <h2>Set it up, then keep it running <span class="hl">for a fraction of the cost</span></h2>
       <p class="lede">Our standard path. Many clients come to us mid-way, often when they've decided to outsource ITAM and realise someone still has to own it.</p>
       <div class="figCard">
         <div class="fig" id="curve" role="img" aria-label="Illustrative engagement: specialist days a month fall from 12 during set-up to 3 during governance, while the share of routine ITAM checks handled by AI agents rises to about 70 percent."><svg></svg></div>
@@ -123,7 +123,7 @@ import { BOOKINGS_URL } from "../config";
     const phases: [number, number, string][] = [[0, 6, 'Set up'], [6, 12, 'Transition'], [12, 24, 'Govern']];
     let h = '<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4a1c" stop-opacity=".9"/><stop offset="1" stop-color="#ff8a65" stop-opacity=".35"/></linearGradient></defs>';
     h += '<path id="mass" d="' + area + '" fill="url(#mg)"/>';
-    h += '<path d="' + line + '" fill="none" stroke="#7a4dff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+    h += '<path class="ln" pathLength="1" d="' + line + '" fill="none" stroke="#3b5bff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
     phases.forEach(([a, , n], k) => {
       if (k) h += '<line x1="' + x(a) + '" x2="' + x(a) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--mut)" stroke-width="1" stroke-dasharray="3 5"/>';
       h += '<text x="' + (x(a) + 8) + '" y="' + (H - B + 26) + '" font-weight="600">' + n + '</text>';
@@ -136,4 +136,38 @@ import { BOOKINGS_URL } from "../config";
   }
   new ResizeObserver(drawCurve).observe(fig);
   drawCurve();
+
+  // Hero feed: agents "run" one after another, then land on the final state already in the HTML.
+  // Without JS, or with reduced motion, visitors simply see the final state.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const cards = [...document.querySelectorAll<HTMLElement>('.feed .agentCard')];
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    const count = (el: HTMLElement, ms: number) => new Promise<void>((done) => {
+      const to = Number(el.dataset.count), t0 = performance.now();
+      const step = (t: number) => {
+        const p = Math.min(1, (t - t0) / ms), v = Math.round(to * (1 - Math.pow(1 - p, 3)));
+        el.textContent = v.toLocaleString('en-GB');
+        p < 1 ? requestAnimationFrame(step) : done();
+      };
+      requestAnimationFrame(step);
+    });
+    const finals = cards.map((c) => { const st = c.querySelector<HTMLElement>('.st')!; return { st, text: st.textContent || '', cls: st.className }; });
+    cards.forEach((c, k) => {
+      c.classList.add('q');
+      const { st } = finals[k];
+      st.className = 'st busy'; st.textContent = st.dataset.busy || '';
+      c.querySelectorAll<HTMLElement>('[data-count]').forEach((n) => (n.textContent = '0'));
+    });
+    (async () => {
+      await wait(500);
+      for (const [k, c] of cards.entries()) {
+        c.classList.remove('q');
+        await wait(700);
+        await Promise.all([...c.querySelectorAll<HTMLElement>('[data-count]')].map((n) => count(n, 1400)));
+        const { st, text, cls } = finals[k];
+        st.className = cls; st.textContent = text;
+        await wait(300);
+      }
+    })();
+  }
 </script>

@@ -24,6 +24,9 @@ const links = [
   { href: '/contact', label: s.nav.contact },
 ];
 const canonical = new URL(path, Astro.site);
+// Closing call to action: the second sentence carries the red highlight.
+const [ctaLead, ...ctaRest] = s.cta.title.split('. ');
+const ctaHl = ctaRest.join('. ');
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -50,6 +53,7 @@ const canonical = new URL(path, Astro.site);
           <a href={l.href} class={l.tech ? 'tech' : undefined} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
         ))}
       </div>
+      <a class="btn sm navCta" href={BOOKINGS_URL} rel="noopener" target="_blank">{s.cta.button}</a>
     </nav>
   </header>
 
@@ -59,7 +63,7 @@ const canonical = new URL(path, Astro.site);
 
   <div class="band cta">
     <div class="in row" style="justify-content:space-between">
-      <h2 style="margin:0">{s.cta.title}</h2>
+      <h2 style="margin:0">{ctaLead}. <span class="hl">{ctaHl}</span></h2>
       <a class="btn" href={BOOKINGS_URL} rel="noopener" target="_blank">{s.cta.button}</a>
     </div>
   </div>
@@ -93,11 +97,46 @@ const canonical = new URL(path, Astro.site);
     <div class="in legal"><span>© {new Date().getFullYear()} {s.footer.legal}</span><a href="/privacy">{s.footer.privacy}</a><a href={LINKEDIN_COMPANY_URL} rel="noopener" target="_blank">LinkedIn</a></div>
   </footer>
   <script>
-    // Fade sections in as they scroll into view (CSS skips this when reduced motion is on).
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
-    }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('main > .band:not(:first-child) > .in').forEach((el) => { el.classList.add('reveal'); io.observe(el); });
+    // Scroll-driven touches. Every element already shows its final state in the HTML;
+    // with reduced motion (or no JS) nothing below runs and nothing is hidden.
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const easeOut = (p: number) => 1 - Math.pow(1 - p, 3);
+    function countUp(el: HTMLElement) {
+      const to = Number(el.dataset.count), t0 = performance.now();
+      const step = (t: number) => {
+        const p = Math.min(1, (t - t0) / 1400);
+        el.textContent = Math.round(to * easeOut(p)).toLocaleString('en-GB');
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+    if (!still) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const el = e.target as HTMLElement;
+          el.classList.add('seen');
+          if (el.dataset.count) countUp(el);
+          io.unobserve(el);
+        }
+      }, { rootMargin: '0px 0px -10% 0px' });
+      // Sections fade up.
+      document.querySelectorAll('main > .band:not(:first-child) > .in').forEach((el) => { el.classList.add('reveal'); io.observe(el); });
+      // Cards in a grid arrive one after another.
+      document.querySelectorAll<HTMLElement>('main .g2, main .g3, main .g4, main .creds, main .layers, main .gallery, main #agentList').forEach((g) => {
+        if (g.closest('.hero')) return;
+        g.classList.add('stagger');
+        [...g.children].forEach((c, i) => (c as HTMLElement).style.setProperty('--i', String(Math.min(i, 8))));
+        io.observe(g);
+      });
+      // Process steps light up in turn; the curve draws itself; numbers count up.
+      document.querySelectorAll('main .route, main #curve').forEach((el) => { el.classList.add('anim'); io.observe(el); });
+      document.querySelectorAll<HTMLElement>('main [data-count]').forEach((el) => {
+        if (el.closest('.feed')) return; // the hero feed runs its own sequence
+        el.textContent = '0';
+        io.observe(el);
+      });
+    }
     // Label stacked table cells on phones with their column heading.
     document.querySelectorAll('table.stack').forEach((t) => {
       const heads = [...t.querySelectorAll('thead th')].map((th) => th.textContent || '');

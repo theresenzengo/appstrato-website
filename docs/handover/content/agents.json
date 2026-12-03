@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Licence reclaim agent",
+    "what": "Finds inactive, duplicate and over-specified Microsoft 365 and Copilot licences and prepares reassignments for approval.",
+    "uses": "Entra ID, Microsoft 365 usage, SAMPulse365",
+    "outcome": "Waste removed every month, not once a year"
+  },
+  {
+    "name": "Renewal watch agent",
+    "what": "Tracks every contract end date and notice period, and starts the renewal brief 90 to 180 days out.",
+    "uses": "Contracts, finance system, SAMPulse365",
+    "outcome": "No missed notice windows or surprise auto-renewals"
+  },
+  {
+    "name": "Leaver device recovery agent",
+    "what": "Matches HR leavers to devices and licences, chases returns and flags what's still outstanding.",
+    "uses": "HR leaver feed, Intune, Entra ID",
+    "outcome": "Devices recovered, licences freed on day one"
+  },
+  {
+    "name": "Invoice and asset-count check agent",
+    "what": "Compares outsourcer and supplier invoices with your own asset and licence counts.",
+    "uses": "Supplier invoices, Intune, CMDB",
+    "outcome": "You stop paying for assets that don't exist"
+  },
+  {
+    "name": "AI consumption agent",
+    "what": "Watches Copilot, Copilot Studio and Azure OpenAI usage, alerts on spikes and allocates cost to departments.",
+    "uses": "SAMPulse365, Azure cost data",
+    "outcome": "AI spend owned and forecast, not discovered"
+  },
+  {
+    "name": "Agent inventory agent",
+    "what": "Keeps a register of every AI agent in your tenant: owner, purpose, data access and running cost.",
+    "uses": "Microsoft 365 admin data, Power Platform",
+    "outcome": "You know what agents exist and what they cost"
+  },
+  {
+    "name": "Purchase request check agent",
+    "what": "Checks every software request against licences you already own before anything is bought.",
+    "uses": "Service desk requests, licence position",
+    "outcome": "Fewer duplicate purchases"
+  },
+  {
+    "name": "Audit readiness agent",
+    "what": "Keeps an evidence pack current for your main publishers, so an audit letter starts from a known position.",
+    "uses": "Discovery data, entitlements, contracts",
+    "outcome": "Faster, calmer audit responses"
+  },
+  {
+    "name": "Expense scan agent",
+    "what": "Spots software and AI subscriptions bought on expenses and cards.",
+    "uses": "Expense and card data",
+    "outcome": "Shadow IT brought into view"
+  },
+  {
+    "name": "Data tidy-up and bridging agent",
+    "what": "Cleans and normalises data from Intune, Snow, Flexera, ServiceNow and purchase records, and bridges the data sets so licence positions stay accurate.",
+    "uses": "Your existing ITAM tools and purchase data",
+    "outcome": "Reports you can trust, from tools you already own"
+  },
+  {
+    "name": "Mobile device reporting agent",
+    "what": "Reports on mobile phones, SIM cards and tablets: who has what, what is active and what you are paying for. Syncs with your mobile suppliers' procurement and billing systems.",
+    "uses": "Supplier procurement and billing systems, Intune",
+    "outcome": "Unused SIMs and devices found and cancelled"
+  },
+  {
+    "name": "ITAM reporting agent",
+    "what": "Builds the monthly ITAM pack in money and risk terms, with commentary for the governance board.",
+    "uses": "All of the above",
+    "outcome": "Board-ready reporting without analyst hours"
+  }
+]

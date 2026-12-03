@@ -1,0 +1,17 @@
+{
+  "name": "appstrato-website",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/check-content.mjs && astro build",
+    "preview": "astro preview",
+    "check:content": "node scripts/check-content.mjs"
+  },
+  "dependencies": {
+    "@fontsource/instrument-sans": "^5.3.0",
+    "@fontsource/sofia-sans-condensed": "^5.3.0",
+    "astro": "^7.4.14"
+  }
+}

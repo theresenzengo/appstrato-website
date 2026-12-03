@@ -1,0 +1,96 @@
+---
+import '@fontsource/sofia-sans-condensed/600.css';
+import '@fontsource/sofia-sans-condensed/800.css';
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/500.css';
+import '@fontsource/instrument-sans/600.css';
+import '../styles/global.css';
+import { useStrings } from '../i18n';
+import { MARKETPLACE_URL } from '../config';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const s = useStrings('en');
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const links = [
+  { href: '/fractional', label: s.nav.fractional },
+  { href: '/agents', label: s.nav.agents },
+  { href: '/use-cases', label: s.nav.useCases },
+  { href: '/who', label: s.nav.who },
+  { href: '/about', label: s.nav.about },
+  { href: '/technology', label: s.nav.technology, tech: true },
+  { href: '/contact', label: s.nav.contact },
+];
+const canonical = new URL(path, Astro.site);
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+</head>
+<body>
+  <a class="skip" href="#main">{s.skip}</a>
+  <header>
+    <nav class="nav" aria-label={s.nav.label}>
+      <a class="logo" href="/"><i></i>Appstrato</a>
+      <div class="links">
+        {links.map((l) => (
+          <a href={l.href} class={l.tech ? 'tech' : undefined} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
+        ))}
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <div class="band cta">
+    <div class="in row" style="justify-content:space-between">
+      <h2 style="margin:0">{s.cta.title}</h2>
+      <a class="btn" href="/contact">{s.cta.button}</a>
+    </div>
+  </div>
+
+  <footer class="band">
+    <div class="in g4">
+      <div>
+        <a class="logo" href="/" style="color:#f4efec;padding:0"><i></i>Appstrato</a>
+        <p style="margin-top:12px;color:#c9bfba">{s.footer.tagline}</p>
+      </div>
+      <div>
+        <h3>{s.footer.services}</h3>
+        <a href="/fractional">{s.footer.fractional}</a>
+        <a href="/agents">{s.nav.agents}</a>
+        <a href="/use-cases">{s.nav.useCases}</a>
+        <a href="/who">{s.nav.who}</a>
+      </div>
+      <div>
+        <h3>{s.footer.technology}</h3>
+        <a href="/technology">365SAMPulse</a>
+        <a href="/technology#partners">{s.footer.partners}</a>
+      </div>
+      <div>
+        <h3>{s.footer.trust}</h3>
+        <span style="display:block;color:#c9bfba">{s.footer.gcloud}</span>
+        <span style="display:block;color:#c9bfba">{s.footer.cyber}</span>
+        <span style="display:block;color:#c9bfba">{s.footer.isv}</span>
+        <a href={MARKETPLACE_URL} rel="noopener" target="_blank">{s.footer.marketplace}</a>
+      </div>
+    </div>
+    <!-- TODO before go-live: company number, registered address, privacy policy and cookie notice (CHECKLIST.md). -->
+  </footer>
+</body>
+</html>

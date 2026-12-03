@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appstrato Services Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<!--
+  BUILD NOTES FOR THERESE
+  - One file, hash-routed pages: #home #fractional #agents #use-cases #who #about #technology #contact
+  - "Technology" is the SAMPulse365 section that bolts on to the services site.
+  - Use-case and agent content lives in the JS arrays at the bottom (USECASES, AGENTS) - easiest to port to a CMS collection.
+  - Contact form is not wired up: connect to the real inbox / CRM.
+  - Do NOT add Natalie or Therese by name until Steven says so. Team is described as "senior associates".
+-->
+<style>
+/* VOICE work: a senior advisory practice, confident and plain-spoken
+   IDEA an annual report cover: one bold vermilion mass carries the argument
+   PICTURE the engagement curve: specialist days a month falling as AI agents take on the routine work
+   COLOUR white, black, vermilion #ff4a1c as the solid mass; night: vermilion on #120d0b
+   TYPE Sofia Sans Condensed 800 display + Instrument Sans text
+   LAYOUT title across the top, curve full width beneath; phone stacks title, curve, actions */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f4efec);--mut:light-dark(#4b4744,#b8ada8);--acc:#ff4a1c;--accInk:#111111;--pan:light-dark(#f3f1ef,#1c1411);--line:light-dark(#dcd7d3,#3a2c27);--dark:light-dark(#111111,#1c1411);--darkInk:#f4efec}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,68px)}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:24px;font-weight:600;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.lede{font-size:19px;color:var(--mut);max-width:62ch}
+.mut{color:var(--mut)}
+.small{font-size:14px;color:var(--mut)}
+/* nav */
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:calc(1240px + 10vw);margin-inline:auto}
+.logo{font:800 26px/1 "Sofia Sans Condensed",sans-serif;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo i{width:18px;height:18px;background:var(--acc);display:block}
+.links{display:flex;flex-wrap:wrap;gap:2px}
+.links a{text-decoration:none;padding:10px 10px;font-size:15px;font-weight:500;border-bottom:2px solid transparent}
+.links a[aria-current=page]{border-color:var(--acc)}
+.links a.tech{background:var(--pan)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--acc);color:var(--accInk);font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn:hover{filter:brightness(1.06)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+/* pages */
+main>section{display:none}
+main>section.on{display:block}
+/* hero */
+.hero{padding-bottom:0}
+.heroTop{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.fig{position:relative;min-height:380px;margin-top:20px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"Instrument Sans",sans-serif;font-size:14px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.creds{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:0;border-top:2px solid var(--ink)}
+.creds div{padding:16px 16px 16px 0;border-bottom:1px solid var(--line)}
+.creds b{display:block;font:800 22px/1.1 "Sofia Sans Condensed",sans-serif}
+.creds span{font-size:14px;color:var(--mut)}
+/* compare table */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600;font-size:15px;border-bottom:2px solid var(--ink)}
+td.new{font-weight:500}
+td.new::before{content:"";display:inline-block;width:10px;height:10px;background:var(--acc);margin-right:10px}
+/* dark band */
+.dk{background:var(--dark);color:var(--darkInk)}
+.dk .mut,.dk .lede,.dk .small{color:#c9bfba}
+.dk .card{background:#221a17;border-color:#3a2c27}
+/* grids and cards */
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{background:var(--pan);border:1px solid var(--line);padding:24px}
+.card h3{margin-top:0}
+.card ul,.uc ul{margin:0;padding-left:1.1em}
+.card li,.uc li{margin-bottom:6px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 9px;background:var(--acc);color:var(--accInk);margin-bottom:12px}
+.tag.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.price{font:800 30px/1 "Sofia Sans Condensed",sans-serif;white-space:nowrap}
+/* model layers */
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--ink)}
+.layer{padding:24px;border-right:2px solid var(--ink)}
+.layer:last-child{border-right:0}
+.layer:first-child{background:var(--acc);color:var(--accInk)}
+.layer b{font:800 30px/1 "Sofia Sans Condensed",sans-serif;display:block;margin-bottom:8px}
+/* route */
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px}
+.stop{position:relative;padding:28px 18px 0 0;border-top:6px solid var(--ink)}
+.stop:last-child{border-color:var(--acc)}
+.stop::before{content:"";position:absolute;top:-14px;left:0;width:22px;height:22px;border-radius:50%;background:var(--bg);border:5px solid var(--ink)}
+.stop:last-child::before{border-color:var(--acc)}
+.stop h3{font-size:22px;margin-bottom:4px}
+.stop .when{font-size:14px;font-weight:600;color:var(--mut);display:block;margin-bottom:8px}
+/* use cases */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0}
+.chip{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:500 15px "Instrument Sans",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+input,textarea,select{font:16px "Instrument Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);padding:11px 12px;width:100%}
+#q{max-width:320px;min-height:44px}
+.uc{border-top:2px solid var(--ink);padding:24px 0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+.uc h3{font-size:26px}
+.uc .area{font-size:14px;font-weight:600;color:var(--acc)}
+.uc .got li::marker{content:"✕  ";color:var(--acc);font-weight:700}
+.uc .help{background:var(--pan);padding:16px 18px;font-size:15px}
+.uc .help div{margin-bottom:8px}
+.uc .help b{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.count{font-size:15px;color:var(--mut);margin-left:auto}
+.trust{background:var(--pan);border-block:1px solid var(--line)}
+.tgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px 48px}
+.tl2{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:8px}
+.marks{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center}
+.marks span{font:800 clamp(20px,2.4vw,28px)/1.1 "Sofia Sans Condensed",sans-serif;letter-spacing:-.01em;white-space:nowrap}
+@media(max-width:760px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.dk .tl{border-color:#f4efec}
+.dk .tl .yr{color:#c9bfba}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:12px;margin-top:28px}
+.fcol{border:2px solid var(--ink);padding:18px}
+.fcol b{display:block;font:800 24px/1.1 "Sofia Sans Condensed",sans-serif;margin-bottom:10px}
+.fcol span{display:block;padding:7px 0;border-top:1px solid var(--line)}
+.fcol.acc{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.fcol.acc span{border-color:rgba(0,0,0,.25)}
+.farr{align-self:center;font:800 40px/1 "Sofia Sans Condensed",sans-serif;color:var(--acc)}
+.empty{padding:32px 0;color:var(--mut)}
+/* agents */
+.agent{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.agent h3{font-size:22px;margin:0}
+.agent b{display:block;font-size:13px;color:var(--mut);font-weight:600}
+/* timeline */
+.tl{border-left:3px solid var(--ink);margin-left:8px}
+.tl div{position:relative;padding:0 0 22px 24px}
+.tl div::before{content:"";position:absolute;left:-10px;top:5px;width:17px;height:17px;background:var(--acc)}
+.tl .yr{font-weight:600;font-size:14px;color:var(--mut);white-space:nowrap}
+.tl h3{font-size:21px;margin:2px 0 4px}
+.quote{font:600 clamp(24px,3vw,32px)/1.2 "Sofia Sans Condensed",sans-serif;border-left:8px solid var(--acc);padding-left:20px;max-width:30ch}
+/* tech */
+.dash{background:var(--dark);color:var(--darkInk);padding:20px;font-size:14px}
+.dash .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:12px;margin-bottom:16px}
+.dash .kp div{background:#221a17;padding:12px}
+.dash .kp b{display:block;font:800 26px/1.1 "Sofia Sans Condensed",sans-serif;white-space:nowrap}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:8px 0}
+.bar i{display:block;height:14px;background:var(--acc)}
+.bar span:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* form */
+form label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+form .ok{display:none;background:var(--acc);color:var(--accInk);padding:16px;margin-top:16px;font-weight:600}
+form.sent .ok{display:block}
+/* cta + footer */
+.cta{background:var(--acc);color:var(--accInk)}
+.cta .btn{background:var(--accInk);color:#fff}
+footer{background:var(--dark);color:var(--darkInk);font-size:14px}
+footer .g4 a{display:block;text-decoration:none;padding:4px 0;color:#c9bfba}
+footer h3{font-size:20px}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.uc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.uc .help{grid-column:1/-1}}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}.farr{transform:rotate(90deg);justify-self:center}.heroTop,.g3,.g2,.layers,.agent{grid-template-columns:minmax(0,1fr)}.layer{border-right:0;border-bottom:2px solid var(--ink)}.layer:last-child{border-bottom:0}.route{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.links a{padding:10px 7px;font-size:14px}}
+@media(max-width:600px){.g4,.uc{grid-template-columns:minmax(0,1fr)}.fig{min-height:300px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:4px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut);font-weight:600}td.new::before{display:none}.route{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:7em minmax(0,1fr) 4em}}
+@media(prefers-reduced-motion:no-preference){#mass{transition:opacity .6s}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#home"><i></i>Appstrato</a>
+    <div class="links">
+      <a href="#fractional">Fractional services</a>
+      <a href="#agents">AI agents</a>
+      <a href="#use-cases">Use cases</a>
+      <a href="#who">Who we help</a>
+      <a href="#about">About</a>
+      <a href="#technology" class="tech">Technology</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- ===================== HOME ===================== -->
+<section id="home" data-page>
+  <div class="band hero">
+    <div class="in">
+      <div class="heroTop">
+        <div>
+          <h1>Senior IT asset management leadership, a few days a month. AI agents for the rest.</h1>
+        </div>
+        <div>
+          <p class="lede">Appstrato sets up, governs and automates Software Asset Management (SAM), IT Asset Management (ITAM) and FinOps (cloud financial management) for organisations, outsourcers and IT resellers. Fractional specialists, our own Microsoft technology and AI agents built for your estate.</p>
+          <div class="row"><a class="btn" href="#contact">Book a 30-minute conversation</a><a class="btn ghost" href="#use-cases">See where ITAM goes wrong</a></div>
+        </div>
+      </div>
+      <div class="fig" id="curve" role="img" aria-label="Illustrative engagement: specialist days a month fall from 12 during set-up to 3 during governance, while the share of routine ITAM checks handled by AI agents rises to about 70 percent."><svg></svg></div>
+      <p class="small" style="margin-top:6px">Illustrative engagement shape. Actual days depend on the size and state of your estate.</p>
+    </div>
+  </div>
+  <div class="band trust" style="padding-block:28px">
+    <div class="in tgrid">
+      <div><span class="tl2">Clients we've worked with</span><div class="marks"><span>SSE plc</span><span>Allianz</span><span>Martin Braun</span><span>Oetker Collection</span></div></div>
+      <div><span class="tl2">Partners</span><div class="marks"><span>Microsoft</span><span>Xerox Global IT Services</span></div></div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="in">
+      <div class="creds">
+        <div><b>25+ years</b><span>in SAM and ITAM, enterprise and partner side</span></div>
+        <div><b>ITIL SAM co-author</b><span>Co-wrote the ITIL Software Asset Management practice</span></div>
+        <div><b>ISO 19770-1</b><span>Contributor to the international SAM standard</span></div>
+        <div><b>FinOps Foundation</b><span>First certified FinOps tool designer</span></div>
+        <div><b>Microsoft Global SAM Partner</b><span>Infraware, a top-three global Microsoft SAM partner</span></div>
+        <div><b>Business built and sold</b><span>SAMSentry, acquired by SoftwareONE in 2019</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="in">
+      <h2>There is a better way to run ITAM</h2>
+      <p class="lede">Whether you already have an established SAM or ITAM team or nobody owns it yet, the challenge is the same: software, cloud and AI estates are growing faster than any team can keep up with. We help existing teams get more out of their time, and give organisations without one a way to start: senior expertise at the right moments, the technology you already own working harder, and automation doing the repetitive checks.</p>
+      <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>The usual approach</th><th>The Appstrato approach</th></tr></thead>
+        <tbody>
+          <tr><td>Stretch the same team across more software, cloud and AI every year</td><td class="new">Senior fractional support alongside your team, a set number of days a month, scaled up or down as needed</td></tr>
+          <tr><td>Buy a big tool first and hope adoption follows</td><td class="new">Process and ownership first, then the tools you already own, plus SAMPulse365 for Microsoft</td></tr>
+          <tr><td>Analysts building monthly reports by hand</td><td class="new">AI agents that report, reclaim and alert continuously, with a person approving every change</td></tr>
+          <tr><td>Outsource ITAM and lose control of it</td><td class="new">Outsource the day-to-day work, keep an expert in-house client who holds the supplier to account</td></tr>
+          <tr><td>Reports that stop at what was bought</td><td class="new">Ongoing, contextual reporting on what's used, what it costs and what to do next</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="band dk">
+    <div class="in">
+      <h2>Three parts, one practice</h2>
+      <p class="lede">Every engagement combines people, technology and automation. You pay for expertise when you need it, not headcount when you don't.</p>
+      <div class="layers" style="border-color:#f4efec">
+        <div class="layer" style="border-color:#f4efec"><b>Specialists</b>Fractional strategy, service and technology leads who have run SAM, ITAM and FinOps at enterprise scale. They set direction, negotiate, defend audits and govern your suppliers.</div>
+        <div class="layer" style="border-color:#f4efec"><b>Technology</b>We enhance and build on the SAM and ITAM tools you already have, such as Intune, ServiceNow, Snow and Flexera, using our bespoke AI agents. Plus SAMPulse365 for Microsoft 365, Azure and AI cost.</div>
+        <div class="layer"><b>AI agents</b>Agents that sit in your own environment, draw data from the systems you already run, and do the repetitive work: reclaiming licences, chasing leavers' devices, checking invoices, flagging renewals and preparing reports.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="in">
+      <h2>Set it up, then keep it running for a fraction of the cost</h2>
+      <p class="lede">Our standard path. Many clients come to us mid-way, often when they've decided to outsource ITAM and realise someone still has to own it.</p>
+      <div class="route">
+        <div class="stop"><span class="when">Weeks 1 to 6</span><h3>Diagnose</h3><p>Baseline the estate, contracts and spend. Find the quick wins and the exposure. Fixed fee.</p></div>
+        <div class="stop"><span class="when">Months 2 to 6</span><h3>Set up</h3><p>Operating model, policy, process, ownership and reporting. First agents built and tested.</p></div>
+        <div class="stop"><span class="when">Months 6 to 12</span><h3>Transition</h3><p>Hand day-to-day work to your team, an outsourcer or agents. Contracts and KPIs in place.</p></div>
+        <div class="stop"><span class="when">Ongoing</span><h3>Govern</h3><p>A fractional Head of ITAM a few days a month: strategy, renewals, audits and supplier challenge.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" style="padding-top:0">
+    <div class="in g3">
+      <div class="card"><span class="tag">Organisations</span><h3>You want control without a full-time team</h3><p>Mid-size and enterprise organisations, especially those outsourcing ITAM or rolling out Copilot and AI.</p><a href="#who">How we help organisations</a></div>
+      <div class="card"><span class="tag">Outsourcers</span><h3>You run ITAM but need senior depth</h3><p>Managed service providers that need specialist SAM, audit and licensing expertise on call, under their own brand.</p><a href="#who">How we help outsourcers</a></div>
+      <div class="card"><span class="tag">IT resellers</span><h3>Your clients want strategy, not another quote</h3><p>Microsoft partners and resellers who want to offer strategic consulting on licensing and AI without building a practice.</p><a href="#who">How we help resellers</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FRACTIONAL ===================== -->
+<section id="fractional" data-page>
+  <div class="band">
+    <div class="in">
+      <h1>Fractional ITAM leadership</h1>
+      <p class="lede"><b style="color:var(--ink)">AI is changing how software is bought, used and charged for faster than any one full-time hire can keep up with.</b> Fractional gives you senior specialists embedded in your organisation for a set number of days a month: accountable like an employee, priced like a service, and backed by technology and agents that keep working between visits.</p>
+    </div>
+  </div>
+  <div class="band" style="padding-top:0">
+    <div class="in g2">
+      <div class="card"><span class="tag">Strategy</span><h3>Fractional Head of ITAM</h3><p class="price">£850 a day</p><p class="small">Typically 2 to 8 days a month. Led by Steven, Appstrato's founder.</p><ul><li>ITAM strategy, roadmap and business case</li><li>Governance board and executive reporting in money and risk, not device counts</li><li>Lead on Microsoft and major publisher renewals and negotiations</li><li>Audit defence lead when a publisher letter arrives</li><li>Intelligent client for your ITAM outsourcer or reseller</li></ul></div>
+      <div class="card"><span class="tag">Service</span><h3>Fractional SAM, ITAM, FinOps and tokenomics service lead</h3><p class="price">£800 a day</p><p class="small">Days a month as your service needs. Delivered by our senior associates.</p><ul><li>Runs the SAM, hardware, FinOps or AI cost (tokenomics) service day to day</li><li>Licence positions, reclaim cycles and renewal preparation</li><li>Supplier and outsourcer performance reviews against contract KPIs</li><li>Process design in ServiceNow, Intune and your existing tools</li></ul></div>
+      <div class="card"><span class="tag">Technology</span><h3>Fractional automation and technology lead</h3><p class="price">£900 a day</p><p class="small">Project-based, then light-touch support.</p><ul><li>Designs and builds AI agents in your environment, connected to the systems you already run</li><li>Deploys and supports SAMPulse365</li><li>Connects Intune, Entra ID, ServiceNow and finance data so reports build themselves</li><li>Keeps agents governed, costed and documented</li></ul></div>
+      <div class="card"><span class="tag">Programme</span><h3>ITAM set-up programme</h3><p class="small">3 to 6 months, fixed scope, then into governance. Priced from the day rates above.</p><ul><li>Baseline, quick wins and savings in the first 90 days</li><li>Operating model, policy, roles and RACI (who is Responsible, Accountable, Consulted and Informed)</li><li>Tooling decision: use what you own before buying more</li><li>First agents live before handover</li></ul></div>
+    </div>
+  </div>
+
+  <div class="band dk">
+    <div class="in g2" style="align-items:center">
+      <div>
+        <h2>Outsourcing ITAM? You still need someone who owns it.</h2>
+        <p class="lede">More organisations are outsourcing ITAM to their IT services provider. The work moves; the accountability doesn't. Licence agreements, audit exposure and renewal decisions stay in your name.</p>
+        <p>We help you get there and then stay on as your expert in-house client: writing the requirements, setting the KPIs (key performance indicators) and data clauses, running the transition, then governing the supplier a few days a month. You avoid a full-time ITAM manager, and your outsourcer has someone who knows exactly what good looks like.</p>
+      </div>
+      <div class="card">
+        <h3>Outsource transition and governance</h3>
+        <ul>
+          <li><b>Before:</b> scope, requirements, ITAM KPIs, data ownership and exit clauses for the tender</li>
+          <li><b>During:</b> supplier selection support, transition plan, baseline handover</li>
+          <li><b>After:</b> monthly service reviews, invoice and asset-count checks, renewal and audit lead</li>
+          <li><b>Always:</b> agents checking the outsourcer's numbers so you don't have to</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="in">
+      <h2>Fixed-fee ways to start</h2>
+      <p class="lede">Short, defined pieces of work that pay for themselves and show you how we work.</p>
+      <div class="g3">
+        <div class="card"><h3>Microsoft cost take-out review</h3><p>Licensing, usage, Copilot and AI spend reviewed against your contract. Report in days, with savings ranked by value and effort.</p><p class="price">£4,995</p><p class="small">Up to 5,000 employees. £9,995 above 5,000.</p></div>
+        <div class="card"><h3>Audit response triage</h3><p>A publisher letter has landed. We read the contract, set the rules of engagement, and plan your response before you share any data.</p><p class="price">Fixed fee</p><p class="small">Quoted after a 30-minute call.</p></div>
+        <div class="card"><h3>AI and Copilot spend health check</h3><p>Who has Copilot, who uses it, what agents exist, what they consume and who pays. A clear view of AI cost by department.</p><p class="price">Fixed fee</p><p class="small">Quoted after a 30-minute call.</p></div>
+      </div>
+      <p class="small" style="margin-top:16px">All prices exclude VAT.</p>
+    </div>
+  </div>
+  <div class="band dk">
+    <div class="in g2">
+      <div>
+        <h2>Twenty years of building automation for SAM and ITAM</h2>
+        <p class="lede">Automation isn't new to us. We've been building technology that takes the manual effort out of software asset management for two decades, and AI agents are the next step.</p>
+      </div>
+      <div class="tl">
+        <div><span class="yr">Acquired 2019</span><h3>SAMSentry</h3><p>Our SAM governance platform, acquired by SoftwareONE, one of the world's largest software resellers.</p></div>
+        <div><span class="yr">Now</span><h3>SAMPulse365</h3><p>A Microsoft commercial management platform that helps organisations manage their Microsoft estate without spending hundreds of thousands of pounds on SAM technology.</p></div>
+        <div><span class="yr">Now</span><h3>Appstrato AI agents</h3><p>Proven agent templates, tuned to each client, that turn messy asset data into clear reporting.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AGENTS ===================== -->
+<section id="agents" data-page>
+  <div class="band">
+    <div class="in g2" style="align-items:end">
+      <h1>AI agents that do the work your team doesn't have time for</h1>
+      <p class="lede">Most ITAM teams spend their week on repetitive checks: who left, what's unused, what's due, what doesn't match. We build AI agents to do that work continuously, inside your own environment, drawing data from ServiceNow, Flexera, Intune, procurement systems and wherever else it lives, so your people spend their time on decisions.</p>
+    </div>
+  </div>
+  <div class="band" style="padding-top:0">
+    <div class="in">
+      <h2>Proven templates, tuned to your estate</h2>
+      <p class="lede">Our agents start from templates we've already used on client projects, then we adjust them to your systems, your data and your reporting needs. Once installed, they work to your requirements, and your team or Appstrato's technical support can build on them.</p>
+      <p>The aim is simple: take the messy data spread across your tools, normalise it, and turn it into clear, bespoke reports you can adjust on the fly. Agents enhance the technology you already have, such as Intune, Snow, Flexera or ServiceNow. They don't replace it. And because someone needs to own all that data, your fractional specialist takes responsibility for it and provides ongoing, contextual reporting that helps you get the most from your software and hardware investments.</p>
+      <div class="flow" role="img" aria-label="Your data from existing tools flows into Appstrato agents, which clean, normalise and bridge it, producing clear bespoke reports interpreted by your fractional specialist.">
+        <div class="fcol"><b>Your data, as it is</b><span>Intune</span><span>Snow and Flexera</span><span>ServiceNow</span><span>Entra ID</span><span>Finance and HR</span><span>Supplier portals</span></div>
+        <div class="farr" aria-hidden="true">→</div>
+        <div class="fcol acc"><b>Appstrato agents</b><span>Clean</span><span>Normalise</span><span>Bridge data sets together</span><span>Watch for change</span><span>Flag what needs a decision</span></div>
+        <div class="farr" aria-hidden="true">→</div>
+        <div class="fcol"><b>Clear, bespoke reports</b><span>Adjusted on the fly</span><span>In money and risk terms</span><span>Interpreted by your fractional specialist</span><span>Acted on, every month</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="band" style="padding-top:0">
+    <div class="in g3">
+      <div class="card"><span class="tag">Licence</span><h3>Perpetual licence</h3><p>You buy each agent once and own the right to use it. No per-user subscription that grows with your headcount.</p></div>
+      <div class="card"><span class="tag">Support</span><h3>Small maintenance and support fee</h3><p>Keeps agents updated as Microsoft and your other platforms change, with Appstrato technical support on hand.</p></div>
+      <div class="card"><span class="tag">Your data</span><h3>No data leaves your site</h3><p>Agents run inside your own environment. Your asset, user and contract data stay with you.</p></div>
+    </div>
+  </div>
+  <div class="band" style="padding-top:0">
+    <div class="in">
+      <h2>Agents we build</h2>
+      <div id="agentList"></div>
+    </div>
+  </div>
+  <div class="band dk">
+    <div class="in">
+      <h2>How we build and govern agents</h2>
+      <div class="route" style="margin-top:36px">
+        <div class="stop" style="border-color:#f4efec"><h3>Process first</h3><p>We only automate a process that already works by hand. Automating a broken process just breaks it faster.</p></div>
+        <div class="stop" style="border-color:#f4efec"><h3>No data leaves your site</h3><p>Agents sit wherever suits you on your side, and connect to the systems you already use. Nothing is copied out.</p></div>
+        <div class="stop" style="border-color:#f4efec"><h3>People approve</h3><p>Agents recommend and prepare. A named person approves any change to licences, spend or contracts.</p></div>
+        <div class="stop"><h3>Costed and governed</h3><p>Every agent's consumption is tracked in SAMPulse365, so automation never becomes the next uncontrolled cost.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="in g2">
+      <div><h2>Beyond ITAM</h2><p class="lede">The same approach works anywhere a team is stretched across repetitive checks. We build agents for procurement, service desk, finance and contract teams, so you get more out of the people and technology you already have.</p></div>
+      <div class="card"><h3>Typical examples</h3><ul><li>Procurement: check every software request against existing licences and contracts before a purchase order is raised</li><li>Service desk: answer "can I have this software?" with policy, cost and approval routing</li><li>Finance: monthly IT spend variance explained, by department</li><li>Contracts: notice periods, price-rise caps and renewal terms pulled out of every agreement</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== USE CASES ===================== -->
+<section id="use-cases" data-page>
+  <div class="band">
+    <div class="in">
+      <h1>Where ITAM goes wrong, and how we fix it</h1>
+      <p class="lede">These are the mistakes we see again and again, from first-time buyers to global enterprises. Each one has a cost. Find yours, then see the service, agent and technology we use to fix it.</p>
+      <div class="tools">
+        <div class="row" id="chips" role="group" aria-label="Filter by area"></div>
+      </div>
+      <div class="row"><label for="q" class="small" style="margin:0">Search</label><input id="q" type="search" placeholder="Copilot, Oracle, leavers, outsourcer..."><span class="count" id="count"></span></div>
+      <div id="ucList" style="margin-top:20px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHO WE HELP ===================== -->
+<section id="who" data-page>
+  <div class="band">
+    <div class="in">
+      <h1>Who we help</h1>
+      <p class="lede">Software estates have grown far faster than the teams that manage them. Organisations now run many times more commercial applications than a decade ago, AI is changing how software is used and charged for, and expensive ITAM tools are often left half-managed. Few organisations can justify a full senior team to keep up. A small group of experienced specialists, shared across clients and backed by automation, can.</p><p>We work alongside your existing teams, outsourcers and resellers to make everyone's investment work harder.</p>
+    </div>
+  </div>
+  <div class="band" style="padding-top:0">
+    <div class="in g3">
+      <div class="card"><span class="tag">Organisations</span><h3>Mid-size and enterprise organisations</h3><p>Typically 2,000 to 50,000 employees, often with IT outsourced and no dedicated SAM owner.</p><b>You might be</b><ul><li>Outsourcing ITAM and needing in-house governance</li><li>Facing a Microsoft renewal or a publisher audit</li><li>Rolling out Copilot and AI with no view of cost</li><li>Paying for an ITAM tool nobody runs properly</li><li>Already running a SAM team, but wanting a review of how efficiently it works</li></ul><b>Start with</b><p>A Microsoft cost take-out review or a fractional Head of ITAM.</p></div>
+      <div class="card"><span class="tag">Outsourcers</span><h3>Managed service providers running ITAM</h3><p>You've won the ITAM service. Now you need deep licensing, audit and publisher expertise that's expensive to hire full-time.</p><b>We provide</b><ul><li>Senior SAM specialists on call, under your brand if you prefer</li><li>Audit defence and complex licensing positions</li><li>Service design for new ITAM contracts</li><li>Agents and SAMPulse365 to deliver more with fewer analysts</li><li>Pre-sales support and SAM strategy for wider outsourcing deals</li><li>Specialists for clients with very specific service issues</li></ul><b>Start with</b><p>A specialist bench agreement, a set number of days a quarter.</p></div>
+      <div class="card"><span class="tag">IT resellers</span><h3>Microsoft partners and resellers</h3><p>Your customers want strategy on licensing and AI, not just another quote. Building that capability in-house takes years. We can be your specialist bench.</p><b>We provide</b><ul><li>Strategic consulting you can offer your customers</li><li>Renewal reviews and Copilot spend health checks</li><li>SAMPulse365 multi-tenant reporting, rebranded as yours</li><li>AI adoption reviews, AI cost reviews and AI asset management</li></ul><b>Start with</b><p>A partner call to agree which services fit your customer base.</p></div>
+    </div>
+  </div>
+  <div class="band dk">
+    <div class="in g2" style="align-items:center">
+      <div><h2>Private equity portfolios</h2><p class="lede">For operating partners: rapid IT cost take-out across portfolio companies, then a light recurring service that keeps the savings in place.</p></div>
+      <div><a class="btn" href="#contact">Talk to us about your portfolio</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about" data-page>
+  <div class="band">
+    <div class="in g2" style="align-items:end">
+      <div>
+        <h1>Meet Steven, Appstrato's founder</h1>
+        <p class="lede">Twenty-five years building SAM and ITAM: from software compliance at the Federation Against Software Theft, to founding a top-three global Microsoft SAM partner, to running FinOps and ITAM inside a FTSE 100 company.</p>
+      </div>
+      <p class="quote">ITAM doesn't need more headcount. It needs experience at the right moments and automation for everything else.</p>
+    </div>
+  </div>
+  <div class="band" style="padding-top:0">
+    <div class="in g2">
+      <div>
+        <h2>Career</h2>
+        <div class="tl">
+          <div><span class="yr">2023 to now</span><h3>Founder, Appstrato</h3><p>Built SAMPulse365, now on the Azure Marketplace. Fractional ITAM leadership and AI agents for enterprise clients.</p></div>
+          <div><span class="yr">2022 to 2025</span><h3>Head of FinOps and IT Asset Management, SSE plc</h3><p>Ran FinOps and ITAM for one of the UK's largest energy companies.</p></div>
+          <div><span class="yr">2021 to 2022</span><h3>Head of Cloud and SaaS Control, KPMG UK</h3><p>Led cloud and SaaS (software as a service) cost management advisory.</p></div>
+          <div><span class="yr">2019 to 2021</span><h3>Global Director, Cloud Workflow and FinOps Platform, SoftwareONE</h3><p>Joined after SoftwareONE acquired SAMSentry, the SAM tool he built.</p></div>
+          <div><span class="yr">2009 to 2019</span><h3>Founder, Infraware</h3><p>Grew it into a top-three global Microsoft SAM partner with 26 staff worldwide. Sold in 2019.</p></div>
+          <div><span class="yr">1996 to 2005</span><h3>Federation Against Software Theft and FAST Consulting Services</h3><p>Built the FAST software compliance certification.</p></div>
+        </div>
+      </div>
+      <div>
+        <h2>Standards and industry</h2>
+        <div class="card" style="margin-bottom:20px"><ul>
+          <li>Co-author of the ITIL Software Asset Management practice (ITIL SAM v3)</li>
+          <li>Contributor to ISO/IEC 19770-1, the international SAM standard, and member of the ISO SAM quality assurance team</li>
+          <li>First FinOps Foundation-certified tool designer</li>
+          <li>Former board member for SAM at the British Computer Society (BCS)</li>
+          <li>Former ITIL trainer</li>
+        </ul></div>
+        <h2>Clients and partners</h2>
+        <p>Clients we've worked with include SSE plc, Allianz, Martin Braun and Oetker Collection. We partner with Microsoft and Xerox Global IT Services.</p>
+        <h2>The team</h2>
+        <p>Appstrato is backed by a small management team that has worked with Steven for over 20 years. This handful of senior people supports our fractional services and technology, across SAM service delivery, Microsoft licensing and software engineering. You'll meet the people who'll do the work before you sign anything.</p>
+        <h2>Why fractional</h2>
+        <p>SAM managed services haven't delivered the value they promised. Only a handful of global resellers and Big Four consultancies are recognised by industry analysts in this space, and licence resale on its own has never been enough to get real value from software.</p><p>Today, organisations run many times more commercial applications than they did a decade ago, and AI is reshaping the software landscape month by month. That calls for a fresh, sustainable model: senior specialists when you need them, automation for everything else, and someone who takes responsibility for getting the best value from your software.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TECHNOLOGY ===================== -->
+<section id="technology" data-page>
+  <div class="band">
+    <div class="in g2" style="align-items:center">
+      <div>
+        <span class="tag">Our flagship AI application</span>
+        <h1>SAMPulse365</h1>
+        <p class="lede">Commercial management for Microsoft, built for the AI era. Connect it and see where your Microsoft 365, Copilot and Azure AI money is going within minutes, at a fraction of the cost of traditional SAM technology.</p>
+        <p>It's the engine behind our Microsoft services, and you can run it yourself.</p>
+        <div class="row"><a class="btn" href="#contact">Request a demo</a><span class="small">Microsoft ISV (independent software vendor) partner, listed on the Azure Marketplace</span></div>
+      </div>
+      <div class="dash" aria-label="Sample SAMPulse365 dashboard">
+        <div class="kp"><div><span>Inactive seats</span><b>412</b></div><div><span>Copilot active use</span><b>38%</b></div><div><span>Renewal in</span><b>87 days</b></div></div>
+        <div style="font-weight:600;margin-bottom:4px">AI consumption by department, this month</div>
+        <div id="bars"></div>
+        <p style="font-size:13px;color:#c9bfba;margin:10px 0 0">Sample data for illustration.</p>
+      </div>
+    </div>
+  </div>
+  <div class="band" style="padding-top:0">
+    <div class="in">
+      <h2>What it does</h2>
+      <div class="g3">
+        <div class="card"><h3>Licence intelligence</h3><p>Every Microsoft 365 licence matched to real usage. Inactive, duplicate and over-specified seats found and ranked by saving.</p></div>
+        <div class="card"><h3>Copilot visibility</h3><p>Microsoft 365 Copilot seat usage by person and department, so you renew what's used and reassign what isn't.</p></div>
+        <div class="card"><h3>AI token consumption</h3><p>A live Azure Resource Manager connector tracks Azure OpenAI token consumption, with anomaly alerts before a bill surprises you.</p></div>
+        <div class="card"><h3>Azure commitment tracking</h3><p>Progress against your MACC (Microsoft Azure Consumption Commitment), with forecasting so you don't under- or overshoot.</p></div>
+        <div class="card"><h3>Chargeback</h3><p>Microsoft and AI costs allocated to departments, so budget holders see and own their spend.</p></div>
+        <div class="card"><h3>Renewal notices</h3><p>Automated 90-day renewal notices and forecasts, so negotiations start with data and time on your side.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="band dk">
+    <div class="in g2">
+      <div><h2>For managed service providers and Cloud Solution Providers</h2><p class="lede">Rich, contextual data that lets managed service providers (MSPs) and Cloud Solution Providers (CSPs) manage customers' Microsoft 365 estates in real time and proactively, AI included. In the AI era, customers need to understand user adoption, usage patterns and the costs that come with them. SAMPulse365 gives you that view across every tenant, with rebrandable reports under your own name.</p></div>
+      <div><h2>Built by practitioners</h2><p class="lede">SAMPulse365 comes from the team that built SAMSentry, the SAM governance platform acquired by SoftwareONE. It gives organisations control of their Microsoft estate without spending hundreds of thousands of pounds on SAM technology.</p></div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="in g2" style="align-items:center">
+      <div><h2>Pricing</h2><p class="lede">Twelve-month licence including support. Most clients start with a cost take-out review, which uses SAMPulse365 to produce the findings.</p></div>
+      <div class="card"><p class="price">£7,995 a year</p><p class="small">Licence and support, organisations up to 5,000 employees. Larger estates and partners: please ask.</p><a class="btn" href="#contact">Talk to us</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact" data-page>
+  <div class="band">
+    <div class="in g2">
+      <div>
+        <h1>Start with a 30-minute conversation</h1>
+        <p class="lede">Tell us what's happening: a renewal, an audit letter, an outsourcing decision, AI costs climbing. You'll speak to Steven directly, and you'll leave with at least one thing you can act on, whether or not we work together.</p>
+        <div class="card"><h3>Also find us on</h3><ul><li>UK Government G-Cloud 15 framework</li><li>Azure Marketplace (SAMPulse365)</li><li>LinkedIn: Appstrato and Steven's profile</li></ul></div>
+      </div>
+      <form id="form" novalidate>
+        <label for="f-name">Name</label><input id="f-name" required autocomplete="name">
+        <label for="f-org">Organisation</label><input id="f-org" autocomplete="organization">
+        <label for="f-email">Work email</label><input id="f-email" type="email" required autocomplete="email">
+        <label for="f-type">You are</label>
+        <select id="f-type"><option>An organisation</option><option>An outsourcer or managed service provider</option><option>An IT reseller or Microsoft partner</option><option>A private equity operating partner</option></select>
+        <label for="f-topic">What's on your mind?</label><textarea id="f-topic" rows="5"></textarea>
+        <div style="margin-top:18px"><button class="btn" type="submit">Send</button></div>
+        <div class="ok" role="status">Thanks. This prototype form isn't connected yet, so nothing has been sent.</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="band cta">
+  <div class="in row" style="justify-content:space-between">
+    <h2 style="margin:0">Expertise when you need it. Automation for everything else.</h2>
+    <a class="btn" href="#contact">Book a conversation</a>
+  </div>
+</div>
+
+<footer class="band">
+  <div class="in g4">
+    <div><a class="logo" href="#home" style="color:#f4efec;padding:0"><i></i>Appstrato</a><p style="margin-top:12px;color:#c9bfba">Independent SAM, ITAM, FinOps and AI cost management. UK based, working internationally.</p></div>
+    <div><h3>Services</h3><a href="#fractional">Fractional leadership</a><a href="#agents">AI agents</a><a href="#use-cases">Use cases</a><a href="#who">Who we help</a></div>
+    <div><h3>Technology</h3><a href="#technology">SAMPulse365</a><a href="#technology">For MSPs and CSPs</a></div>
+    <div><h3>Trust</h3><span style="display:block;color:#c9bfba">G-Cloud 15 supplier</span><span style="display:block;color:#c9bfba">Cyber Essentials certified</span><span style="display:block;color:#c9bfba">Microsoft ISV (independent software vendor) partner</span><span style="display:block;color:#c9bfba">SAMPulse365 listed on the Azure Marketplace</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const USECASES=[
+{a:'Microsoft',t:'Microsoft renewal, or moving from an Enterprise Agreement (EA) to Cloud Solution Provider (CSP)',g:['Renewing at today\'s licence count, not real need. Leavers, shared mailboxes and inactive accounts all hold paid licences.','Assuming the next deal will look like the last one. Microsoft\'s programmes, discounts and thresholds keep changing.','Moving to annual New Commerce Experience (NCE) subscriptions without realising seat counts can only be cut in a short window after purchase.','Starting six weeks before expiry. Real leverage needs six to nine months of preparation.'],s:'Microsoft cost take-out review, then a fractional Head of ITAM to lead the renewal',ag:'Licence reclaim agent, renewal watch agent',te:'SAMPulse365 licence and usage position'},
+{a:'Microsoft',t:'Over-licensed Microsoft 365 suites',g:['E5 for everyone when a fraction of users touch E5-only features.','Paying separately for add-ons already included in your suite.','Frontline and occasional users on full office-worker licences.','No regular reclaim cycle, so waste rebuilds within months of every clean-up.'],s:'Microsoft cost take-out review, fractional service lead for quarterly reclaim',ag:'Licence reclaim agent',te:'SAMPulse365 licence intelligence'},
+{a:'AI and tokenomics',t:'Copilot and AI agents in Microsoft 365',g:['Buying Copilot seats in bulk with no adoption plan, then renewing them unused.','Copilot Studio agents running on pay-as-you-go consumption nobody forecast or capped.','No inventory of which agents exist, who built them and what data they can reach.','Measuring AI cost by seats when the real cost is consumption.'],s:'AI and Copilot spend health check, fractional tokenomics service',ag:'AI consumption agent, agent inventory agent',te:'SAMPulse365 Copilot and token tracking'},
+{a:'AI and tokenomics',t:'AI cost across the business (tokenomics: managing the cost of AI usage)',g:['Using the most capable, most expensive model for simple tasks.','AI spend with no chargeback, so no department owns it.','Duplicate AI subscriptions bought by different teams and on expenses.','No guardrails on token usage until the first big invoice.'],s:'AI spend health check, then fractional tokenomics governance',ag:'AI consumption agent, expense scan agent',te:'SAMPulse365 Azure OpenAI consumption and chargeback'},
+{a:'Microsoft',t:'Azure, Windows Server and SQL Server licensing',g:['Not claiming Azure Hybrid Benefit for Windows Server and SQL Server licences you already own with Software Assurance.','Claiming it without active Software Assurance, and creating compliance exposure.','Licensing SQL Server in virtual machines without the four-core minimum per VM.','Falling short of your Microsoft Azure Consumption Commitment (MACC), or buying eligible Marketplace products elsewhere so they don\'t count toward it.'],s:'Microsoft cost take-out review, FinOps service lead',ag:'Cloud commitment agent',te:'SAMPulse365 MACC tracking and forecasting'},
+{a:'Audits',t:'A software publisher audit letter arrives',g:['Replying before reading what your contract actually obliges you to provide.','Letting the auditor run their own scripts and own the data.','Treating a "licence review" or "software asset review" as informal and optional.','Accepting the first findings report. It is an opening position, not a final bill.'],s:'Audit response triage, then fractional Head of ITAM as audit lead',ag:'Audit readiness agent',te:'Your existing discovery data, validated'},
+{a:'Audits',t:'Oracle Java and Oracle Database',g:['Oracle Java SE subscriptions priced on total employees, including contractors, not just people who use Java.','Running Oracle Database on VMware, where Oracle\'s partitioning policy can count every host a VM could move to.','Assuming Java bundled with other software covers any other use.'],s:'Audit response triage, licensing position review',ag:'Software discovery agent',te:'Intune and discovery data analysis'},
+{a:'Audits',t:'VMware after the Broadcom acquisition',g:['Expecting support renewals on perpetual licences that are no longer offered.','Paying for a full bundle when you only use part of it.','Leaving the decision until the last month, with no time to consider alternatives.'],s:'Renewal strategy as part of fractional leadership',ag:'Renewal watch agent',te:'Contract and usage baseline'},
+{a:'Audits',t:'Fonts and creative software',g:['Desktop font licences don\'t cover web, app, eBook or broadcast use.','Designers downloading fonts on personal accounts. Foundries actively scan websites and documents for unlicensed fonts.','Named-user Adobe or Autodesk licences shared between people or still assigned to leavers.'],s:'Audit response triage, font licence clean-up',ag:'Leaver licence agent',te:'Entra ID and application assignment data'},
+{a:'Outsourcing',t:'Outsourcing ITAM to an IT services provider',g:['Outsourcing the work but not the accountability. Licence agreements and audit risk stay in your name.','Contracts with no ITAM KPIs, no data ownership and no exit data provision.','Paying per asset managed against an asset count nobody has checked.','No in-house expert to challenge the outsourcer, so you take their numbers on trust.'],s:'Outsource transition and governance, fractional Head of ITAM as in-house client',ag:'Invoice and asset-count check agent',te:'Independent baseline from your own Intune and Entra ID data'},
+{a:'Procurement and SaaS',t:'Buying software',g:['Buying new licences when spare ones sit unassigned.','No single view of what you already own before a purchase is approved.','Accepting the first quote, with no benchmark.'],s:'Fractional Head of ITAM for renewals and negotiation',ag:'Purchase request check agent',te:'SAMPulse365 for Microsoft spare-licence position'},
+{a:'Procurement and SaaS',t:'Renewals and SaaS tail spend',g:['No renewal calendar, so auto-renewals and 30, 60 and 90-day notice windows are missed.','Uncapped price rises accepted at renewal.','Several tools doing the same job across departments.','Shadow IT bought on expenses and credit cards, with no named business owner.','Buying a SaaS management platform before you know what you need. Your Intune and Cloud Access Security Broker (CASB) data is often enough to start.'],s:'Tail-spend clean-up once or twice a year, renewal management as a service',ag:'Renewal watch agent, expense scan agent',te:'Your existing Intune, CASB and finance data'},
+{a:'Hardware',t:'Laptops, leavers and device lifecycle',g:['Leaver devices not recovered, or recovered and never re-used.','Logistics and return charges billed above contract rates.','Intune, the CMDB (Configuration Management Database) and the finance asset register all disagree.','Disposal without certified data-erasure evidence.','Lease-end penalties for late or incomplete returns.'],s:'Fractional ITAM service lead for hardware asset management',ag:'Leaver device recovery agent, invoice check agent',te:'Intune, Entra ID and HR leaver feed reconciled'},
+{a:'FinOps and cloud',t:'Cloud cost management (FinOps)',g:['Reservations and savings plans bought, then left underused.','Untagged spend that can\'t be charged back to anyone.','FinOps reports produced every month that no budget holder acts on.'],s:'Fractional FinOps service lead',ag:'Cloud commitment agent, monthly variance agent',te:'SAMPulse365 for Azure and AI; native cloud cost tools'},
+{a:'ITAM tools',t:'ServiceNow and Flexera: the tool went in, the management didn\'t',g:['The programme focused on process design and installing the tool, not on who runs it afterwards.','Software discovery never tuned, so installs are missed, duplicated or wrongly identified.','Licence entitlements never fully loaded, or not kept up to date as purchases and renewals happen.','Reconciliation left unmanaged, so licence positions drift and nobody trusts the reports.','Never set up properly, or set up and then left alone: either way the result is the same, an expensive tool producing unreliable numbers.'],s:'Tool health review, then a fractional service lead to keep it running',ag:'Data tidy-up and bridging agent',te:'Your ServiceNow or Flexera, with Intune, Entra ID and purchase data bridged in a way the business can sustain'},
+{a:'Resellers',t:'SAM reports from your reseller have gaps',g:['Expecting comprehensive reports on all software purchased, then finding publishers, products or business units missing.','Discovery left unattended, so the usage side of the report is out of date or incomplete.','Licence positions built from purchase records alone, with no deployment data to compare against.','Assuming licence sales certifications for 20 publishers mean SAM service delivery experience. Selling licences and running SAM are different skills, and not every reseller has the in-house capability for both.'],s:'Reporting baseline: start with the basics, then build up to the standard you need, working alongside your reseller',ag:'Data tidy-up and bridging agent, ITAM reporting agent',te:'Your reseller\'s purchase data combined with your own discovery data'},
+{a:'Governance',t:'Setting up or rescuing an ITAM programme',g:['Buying the tool before defining process and ownership.','Treating the CMDB as the asset register.','ServiceNow SAM or Snow licensed but never properly configured or maintained.','Reporting volumes, like devices and installs, instead of money saved and risk reduced.','ITAM depending on one person, so it stops when they leave.'],s:'ITAM set-up programme, then fractional Head of ITAM',ag:'ITAM reporting agent',te:'Your existing ITAM tools, made to work'}
+];
+const AGENTS=[
+['Licence reclaim agent','Finds inactive, duplicate and over-specified Microsoft 365 and Copilot licences and prepares reassignments for approval.','Entra ID, Microsoft 365 usage, SAMPulse365','Waste removed every month, not once a year'],
+['Renewal watch agent','Tracks every contract end date and notice period, and starts the renewal brief 90 to 180 days out.','Contracts, finance system, SAMPulse365','No missed notice windows or surprise auto-renewals'],
+['Leaver device recovery agent','Matches HR leavers to devices and licences, chases returns and flags what\'s still outstanding.','HR leaver feed, Intune, Entra ID','Devices recovered, licences freed on day one'],
+['Invoice and asset-count check agent','Compares outsourcer and supplier invoices with your own asset and licence counts.','Supplier invoices, Intune, CMDB','You stop paying for assets that don\'t exist'],
+['AI consumption agent','Watches Copilot, Copilot Studio and Azure OpenAI usage, alerts on spikes and allocates cost to departments.','SAMPulse365, Azure cost data','AI spend owned and forecast, not discovered'],
+['Agent inventory agent','Keeps a register of every AI agent in your tenant: owner, purpose, data access and running cost.','Microsoft 365 admin data, Power Platform','You know what agents exist and what they cost'],
+['Purchase request check agent','Checks every software request against licences you already own before anything is bought.','Service desk requests, licence position','Fewer duplicate purchases'],
+['Audit readiness agent','Keeps an evidence pack current for your main publishers, so an audit letter starts from a known position.','Discovery data, entitlements, contracts','Faster, calmer audit responses'],
+['Expense scan agent','Spots software and AI subscriptions bought on expenses and cards.','Expense and card data','Shadow IT brought into view'],
+['Data tidy-up and bridging agent','Cleans and normalises data from Intune, Snow, Flexera, ServiceNow and purchase records, and bridges the data sets so licence positions stay accurate.','Your existing ITAM tools and purchase data','Reports you can trust, from tools you already own'],
+['Mobile device reporting agent','Reports on mobile phones, SIM cards and tablets: who has what, what is active and what you are paying for. Syncs with your mobile suppliers\' procurement and billing systems.','Supplier procurement and billing systems, Intune','Unused SIMs and devices found and cancelled'],
+['ITAM reporting agent','Builds the monthly ITAM pack in money and risk terms, with commentary for the governance board.','All of the above','Board-ready reporting without analyst hours']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* router */
+const pages=[...document.querySelectorAll('[data-page]')];
+const navLinks=[...document.querySelectorAll('.links a')];
+function route(){
+  const id=(location.hash||'#home').slice(1);
+  const target=pages.find(p=>p.id===id)||pages[0];
+  pages.forEach(p=>p.classList.toggle('on',p===target));
+  navLinks.forEach(a=>{if(a.getAttribute('href')==='#'+target.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  window.scrollTo(0,0);
+  if(target.id==='home')drawCurve();
+}
+window.addEventListener('hashchange',route);
+
+/* hero curve */
+const fig=document.getElementById('curve');
+const svg=fig.querySelector('svg');
+const days=[12,12,12,12,11,10,9,8,7,6,5,5,4,4,3,3,3,3,3,3,3,3,3,3,3];
+const auto=[0,0,2,5,9,14,20,26,32,38,44,49,54,58,61,64,66,67,68,69,70,70,70,70,70];
+function drawCurve(){
+  const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
+  const narrow=W<520;
+  const L=0,R=narrow?8:0,T=36,B=40;
+  const x=i=>L+(W-L-R)*i/24;
+  const yd=d=>T+(H-T-B)*(1-d/13);
+  const ya=p=>T+(H-T-B)*(1-p/100);
+  let area='M'+x(0)+','+(H-B);
+  days.forEach((d,i)=>{area+=' L'+x(i)+','+yd(d);if(i<24)area+=' L'+x(i+1)+','+yd(d)});
+  area+=' L'+x(24)+','+(H-B)+' Z';
+  const line=auto.map((p,i)=>(i?'L':'M')+x(i)+','+ya(p)).join(' ');
+  const ph=[[0,6,'Set up'],[6,12,'Transition'],[12,24,'Govern']];
+  let h='<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--bg)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink)" stroke-width="2"/></pattern></defs>';
+  h+='<path id="mass" d="'+area+'" fill="var(--acc)"/>';
+  h+='<path d="'+line+'" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>';
+  ph.forEach(([a,b,n],k)=>{
+    if(k)h+='<line x1="'+x(a)+'" x2="'+x(a)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 4"/>';
+    h+='<text x="'+(x(a)+8)+'" y="'+(H-B+26)+'" font-weight="600">'+n+'</text>';
+  });
+  h+='<text x="'+(x(0))+'" y="'+(yd(12)-12)+'" font-weight="600">'+(narrow?'12 days a month':'Specialist time: 12 days a month to set up')+'</text>';
+  const gx=narrow?x(15):x(15);
+  h+='<text x="'+gx+'" y="'+(yd(3)-14)+'" font-weight="600">'+(narrow?'3 days to govern':'3 days a month to govern')+'</text>';
+  const ax=narrow?x(10):x(14);
+  h+='<text x="'+ax+'" y="'+(ya(70)-16)+'" font-weight="600">'+(narrow?'Agents: ~70% of checks':'AI agents handle about 70% of routine checks')+'</text>';
+  h+='<text x="'+(W-R-4)+'" y="'+(H-B+26)+'" text-anchor="end" class="m">'+(narrow?'24 mo':'Month 24')+'</text>';
+  svg.innerHTML=h;
+}
+const ro=new ResizeObserver(()=>{if(document.getElementById('home').classList.contains('on'))drawCurve()});
+ro.observe(fig);
+
+/* use cases */
+const areas=['All',...new Set(USECASES.map(u=>u.a))];
+let cur='All';
+const chips=document.getElementById('chips');
+chips.innerHTML=areas.map(a=>'<button class="chip" type="button" aria-pressed="'+(a===cur)+'" data-a="'+esc(a)+'">'+esc(a)+'</button>').join('');
+const q=document.getElementById('q');
+function renderUC(){
+  const term=q.value.trim().toLowerCase();
+  const list=USECASES.filter(u=>(cur==='All'||u.a===cur)&&(!term||JSON.stringify(u).toLowerCase().includes(term)));
+  document.getElementById('count').textContent=list.length+' of '+USECASES.length+' use cases';
+  document.getElementById('ucList').innerHTML=list.length?list.map(u=>'<article class="uc"><div><span class="area">'+esc(u.a)+'</span><h3>'+esc(u.t)+'</h3></div><div><b>Where it goes wrong</b><ul class="got">'+u.g.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div><div class="help"><div><b>Service</b>'+esc(u.s)+'</div><div><b>Agent</b>'+esc(u.ag)+'</div><div><b>Technology</b>'+esc(u.te)+'</div></div></article>').join(''):'<p class="empty">No use cases match that search. Try another word, or <a href="#contact">ask us directly</a>.</p>';
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.a;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderUC()});
+q.addEventListener('input',renderUC);
+renderUC();
+
+/* agents */
+document.getElementById('agentList').innerHTML=AGENTS.map(([n,d,s,o])=>'<div class="agent"><div><h3>'+esc(n)+'</h3></div><div>'+esc(d)+'</div><div><b>Uses</b>'+esc(s)+'<b style="margin-top:8px">Outcome</b>'+esc(o)+'</div></div>').join('');
+
+/* tech bars */
+const dep=[['Finance',1840],['Engineering',4210],['Operations',2650],['HR',620],['Sales',1390]];
+const mx=Math.max(...dep.map(d=>d[1]));
+document.getElementById('bars').innerHTML=dep.map(([n,v])=>'<div class="bar"><span>'+esc(n)+'</span><i style="width:'+(v/mx*100)+'%"></i><span>£'+v.toLocaleString('en-GB')+'</span></div>').join('');
+
+/* form */
+const form=document.getElementById('form');
+form.addEventListener('submit',e=>{e.preventDefault();form.classList.add('sent')});
+
+route();
+}
+</script>
+</body>
+</html>

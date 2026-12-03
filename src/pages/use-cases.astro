@@ -1,0 +1,66 @@
+---
+import Base from "../layouts/Base.astro";
+import useCases from "../content/en/use-cases.json";
+import { useStrings, fill } from "../i18n";
+const s = useStrings("en");
+const areas = [...new Set(useCases.map((u) => u.area))];
+const total = useCases.length;
+---
+<Base title="Where ITAM goes wrong: Appstrato use cases" description="Common SAM, ITAM, Microsoft, AI and audit mistakes, and how to fix them.">
+  <div class="band">
+    <div class="in">
+      <h1>Where ITAM goes wrong, and how we fix it</h1>
+      <p class="lede">These are the mistakes we see again and again, from first-time buyers to global enterprises. Each one has a cost. Find yours, then see the service, agent and technology we use to fix it.</p>
+      <div class="tools">
+        <div class="row" id="chips" role="group" aria-label={s.useCases.filterLabel}>
+          <button class="chip" type="button" aria-pressed="true" data-a="">{s.useCases.all}</button>
+          {areas.map((a) => <button class="chip" type="button" aria-pressed="false" data-a={a}>{a}</button>)}
+        </div>
+      </div>
+      <div class="row"><label for="q" class="small" style="margin:0">{s.useCases.search}</label><input id="q" type="search" placeholder={s.useCases.searchPlaceholder}><span class="count" id="count" aria-live="polite" data-template={s.useCases.count} data-total={total}>{fill(s.useCases.count, { shown: total, total })}</span></div>
+      <div id="ucList" style="margin-top:20px">
+        {useCases.map((u) => (
+          <article class="uc" data-area={u.area}>
+            <div><span class="area">{u.area}</span><h3>{u.title}</h3></div>
+            <div><b>{s.useCases.wrong}</b><ul class="got">{u.gotchas.map((g) => <li>{g}</li>)}</ul></div>
+            <div class="help">
+              <div><b>{s.useCases.service}</b>{u.service}</div>
+              <div><b>{s.useCases.agent}</b>{u.agents}</div>
+              <div><b>{s.useCases.technology}</b>{u.technology}</div>
+            </div>
+          </article>
+        ))}
+        <p class="empty" id="ucEmpty" hidden>{s.useCases.emptyBefore}<a href="/contact">{s.useCases.emptyLink}</a>{s.useCases.emptyAfter}</p>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  // Filter chips + free-text search. All use cases are rendered on the server; this only hides rows.
+  const chips = document.getElementById('chips') as HTMLElement;
+  const q = document.getElementById('q') as HTMLInputElement;
+  const count = document.getElementById('count') as HTMLElement;
+  const empty = document.getElementById('ucEmpty') as HTMLElement;
+  const rows = [...document.querySelectorAll<HTMLElement>('#ucList .uc')];
+  let area = '';
+  function render() {
+    const term = q.value.trim().toLowerCase();
+    let shown = 0;
+    for (const r of rows) {
+      const ok = (!area || r.dataset.area === area) && (!term || (r.textContent || '').toLowerCase().includes(term));
+      r.hidden = !ok;
+      if (ok) shown++;
+    }
+    empty.hidden = shown > 0;
+    count.textContent = (count.dataset.template || '').replace('{shown}', String(shown)).replace('{total}', count.dataset.total || '');
+  }
+  chips.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.chip');
+    if (!b) return;
+    area = b.dataset.a || '';
+    chips.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+    render();
+  });
+  q.addEventListener('input', render);
+</script>

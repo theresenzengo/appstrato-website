@@ -1,0 +1,52 @@
+---
+import Base from "../layouts/Base.astro";
+import { PRODUCT_URL, MARKETPLACE_URL } from "../config";
+// Sample figures for the illustrative dashboard (labelled as sample data on the page).
+const dep: [string, number][] = [["Finance", 1840], ["Engineering", 4210], ["Operations", 2650], ["HR", 620], ["Sales", 1390]];
+const mx = Math.max(...dep.map((d) => d[1]));
+---
+<Base title="365SAMPulse: Microsoft commercial management for the AI era" description="See where your Microsoft 365, Copilot and Azure AI spend goes within minutes. Listed on the Azure Marketplace.">
+  <div class="band">
+    <div class="in g2" style="align-items:center">
+      <div>
+        <span class="tag">Our flagship AI application</span>
+        <h1>365SAMPulse</h1>
+        <p class="lede">Commercial management for Microsoft, built for the AI era. Connect it and see where your Microsoft 365, Copilot and Azure AI money is going within minutes, at a fraction of the cost of traditional SAM technology.</p>
+        <p>It's the engine behind our Microsoft services, and you can run it yourself.</p>
+        <div class="row"><a class="btn" href="/contact">Request a demo</a><a class="btn ghost" href={PRODUCT_URL}>Visit 365SAMPulse</a></div>
+        <p class="small" style="margin-top:12px">Microsoft ISV (independent software vendor) partner, <a href={MARKETPLACE_URL} rel="noopener" target="_blank">listed on the Azure Marketplace</a></p>
+      </div>
+      <div class="dash" aria-label="Sample 365SAMPulse dashboard">
+        <div class="kp"><div><span>Inactive seats</span><b>412</b></div><div><span>Copilot active use</span><b>38%</b></div><div><span>Renewal in</span><b>87 days</b></div></div>
+        <div style="font-weight:600;margin-bottom:4px">AI consumption by department, this month</div>
+        <div id="bars">{dep.map(([n, v]) => <div class="bar"><span>{n}</span><i style={`width:${(v / mx) * 100}%`}></i><span>£{v.toLocaleString("en-GB")}</span></div>)}</div>
+        <p style="font-size:13px;color:#c9bfba;margin:10px 0 0">Sample data for illustration.</p>
+      </div>
+    </div>
+  </div>
+  <div class="band" style="padding-top:0">
+    <div class="in">
+      <h2>What it does</h2>
+      <div class="g3">
+        <div class="card"><h3>Licence intelligence</h3><p>Every Microsoft 365 licence matched to real usage. Inactive, duplicate and over-specified seats found and ranked by saving.</p></div>
+        <div class="card"><h3>Copilot visibility</h3><p>Microsoft 365 Copilot seat usage by person and department, so you renew what's used and reassign what isn't.</p></div>
+        <div class="card"><h3>AI token consumption</h3><p>A live Azure Resource Manager connector tracks Azure OpenAI token consumption, with anomaly alerts before a bill surprises you.</p></div>
+        <div class="card"><h3>Azure commitment tracking</h3><p>Progress against your MACC (Microsoft Azure Consumption Commitment), with forecasting so you don't under- or overshoot.</p></div>
+        <div class="card"><h3>Chargeback</h3><p>Microsoft and AI costs allocated to departments, so budget holders see and own their spend.</p></div>
+        <div class="card"><h3>Renewal notices</h3><p>Automated 90-day renewal notices and forecasts, so negotiations start with data and time on your side.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="band dk" id="partners">
+    <div class="in g2">
+      <div><h2>For managed service providers and Cloud Solution Providers</h2><p class="lede">Rich, contextual data that lets managed service providers (MSPs) and Cloud Solution Providers (CSPs) manage customers' Microsoft 365 estates in real time and proactively, AI included. In the AI era, customers need to understand user adoption, usage patterns and the costs that come with them. 365SAMPulse gives you that view across every tenant, with rebrandable reports under your own name.</p></div>
+      <div><h2>Built by practitioners</h2><p class="lede">365SAMPulse comes from the team that built SAMSentry, the SAM governance platform acquired by SoftwareONE. It gives organisations control of their Microsoft estate without spending hundreds of thousands of pounds on SAM technology.</p></div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="in g2" style="align-items:center">
+      <div><h2>Pricing</h2><p class="lede">Twelve-month licence including support. Most clients start with a cost take-out review, which uses 365SAMPulse to produce the findings.</p></div>
+      <div class="card"><p class="price">£7,995 a year</p><p class="small">Licence and support, organisations up to 5,000 employees. Larger estates and partners: please ask.</p><a class="btn" href="/contact">Talk to us</a></div>
+    </div>
+  </div>
+</Base>

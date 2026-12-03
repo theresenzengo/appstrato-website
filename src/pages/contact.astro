@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import { BOOKINGS_URL, CONTACT_EMAIL, MARKETPLACE_URL } from "../config";
+import { useStrings } from "../i18n";
+const s = useStrings("en");
+---
+<Base title="Contact Appstrato" description="Book a 30-minute conversation with Steven.">
+  <div class="band">
+    <div class="in g2">
+      <div>
+        <h1>Start with a 30-minute conversation</h1>
+        <p class="lede">Tell us what's happening: a renewal, an audit letter, an outsourcing decision, AI costs climbing. You'll speak to Steven directly, and you'll leave with at least one thing you can act on, whether or not we work together.</p>
+        <div class="row" style="margin-bottom:24px"><a class="btn" href={BOOKINGS_URL} rel="noopener" target="_blank">Book a time with Steven</a><a class="btn ghost" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div>
+        <div class="card"><h3>Also find us on</h3><ul><li>UK Government G-Cloud 15 framework</li><li><a href={MARKETPLACE_URL} rel="noopener" target="_blank">Azure Marketplace (365SAMPulse)</a></li><li>LinkedIn: Appstrato and Steven's profile</li></ul></div>
+      </div>
+      <form id="form" novalidate>
+        <label for="f-name">{s.form.name}</label><input id="f-name" name="name" required autocomplete="name">
+        <label for="f-org">{s.form.org}</label><input id="f-org" name="organisation" autocomplete="organization">
+        <label for="f-email">{s.form.email}</label><input id="f-email" name="email" type="email" required autocomplete="email">
+        <label for="f-type">{s.form.type}</label>
+        <select id="f-type" name="type">{s.form.types.map((o) => <option>{o}</option>)}</select>
+        <label for="f-topic">{s.form.topic}</label><textarea id="f-topic" name="topic" rows="5"></textarea>
+        <div style="margin-top:18px"><button class="btn" type="submit">{s.form.send}</button></div>
+        <!-- TODO before go-live: wire to the Appstrato inbox or CRM, add spam protection, real success state. -->
+        <div class="ok" role="status">{s.form.notConnected}</div>
+      </form>
+    </div>
+  </div>
+</Base>
+
+<script>
+  // Not connected yet: show the honest "nothing sent" message.
+  const form = document.getElementById('form') as HTMLFormElement;
+  form.addEventListener('submit', (e) => { e.preventDefault(); form.classList.add('sent'); });
+</script>

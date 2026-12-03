@@ -1,0 +1,59 @@
+{
+  "skip": "Skip to content",
+  "nav": {
+    "label": "Main",
+    "fractional": "Fractional services",
+    "agents": "AI agents",
+    "useCases": "Use cases",
+    "who": "Who we help",
+    "about": "About",
+    "technology": "Technology",
+    "contact": "Contact"
+  },
+  "cta": {
+    "title": "Expertise when you need it. Automation for everything else.",
+    "button": "Book a conversation"
+  },
+  "footer": {
+    "tagline": "Independent SAM, ITAM, FinOps and AI cost management. UK based, working internationally.",
+    "services": "Services",
+    "fractional": "Fractional leadership",
+    "technology": "Technology",
+    "partners": "For MSPs and CSPs",
+    "trust": "Trust",
+    "gcloud": "G-Cloud 15 supplier",
+    "cyber": "Cyber Essentials certified",
+    "isv": "Microsoft ISV (independent software vendor) partner",
+    "marketplace": "365SAMPulse listed on the Azure Marketplace"
+  },
+  "useCases": {
+    "filterLabel": "Filter by area",
+    "all": "All",
+    "search": "Search",
+    "searchPlaceholder": "Copilot, Oracle, leavers, outsourcer...",
+    "count": "{shown} of {total} use cases",
+    "wrong": "Where it goes wrong",
+    "service": "Service",
+    "agent": "Agent",
+    "technology": "Technology",
+    "emptyBefore": "No use cases match that search. Try another word, or ",
+    "emptyLink": "ask us directly",
+    "emptyAfter": "."
+  },
+  "agents": { "uses": "Uses", "outcome": "Outcome" },
+  "form": {
+    "name": "Name",
+    "org": "Organisation",
+    "email": "Work email",
+    "type": "You are",
+    "types": [
+      "An organisation",
+      "An outsourcer or managed service provider",
+      "An IT reseller or Microsoft partner",
+      "A private equity operating partner"
+    ],
+    "topic": "What's on your mind?",
+    "send": "Send",
+    "notConnected": "Thanks. This form isn't connected yet, so nothing has been sent. Please email us or book a time directly."
+  }
+}

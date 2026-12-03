@@ -1,0 +1,222 @@
+[
+  {
+    "area": "Microsoft",
+    "title": "Microsoft renewal, or moving from an Enterprise Agreement (EA) to Cloud Solution Provider (CSP)",
+    "gotchas": [
+      "Renewing at today's licence count, not real need. Leavers, shared mailboxes and inactive accounts all hold paid licences.",
+      "Assuming the next deal will look like the last one. Microsoft's programmes, discounts and thresholds keep changing.",
+      "Moving to annual New Commerce Experience (NCE) subscriptions without realising seat counts can only be cut in a short window after purchase.",
+      "Starting six weeks before expiry. Real leverage needs six to nine months of preparation."
+    ],
+    "service": "Microsoft cost take-out review, then a fractional Head of ITAM to lead the renewal",
+    "agents": "Licence reclaim agent, renewal watch agent",
+    "technology": "SAMPulse365 licence and usage position"
+  },
+  {
+    "area": "Microsoft",
+    "title": "Over-licensed Microsoft 365 suites",
+    "gotchas": [
+      "E5 for everyone when a fraction of users touch E5-only features.",
+      "Paying separately for add-ons already included in your suite.",
+      "Frontline and occasional users on full office-worker licences.",
+      "No regular reclaim cycle, so waste rebuilds within months of every clean-up."
+    ],
+    "service": "Microsoft cost take-out review, fractional service lead for quarterly reclaim",
+    "agents": "Licence reclaim agent",
+    "technology": "SAMPulse365 licence intelligence"
+  },
+  {
+    "area": "AI and tokenomics",
+    "title": "Copilot and AI agents in Microsoft 365",
+    "gotchas": [
+      "Buying Copilot seats in bulk with no adoption plan, then renewing them unused.",
+      "Copilot Studio agents running on pay-as-you-go consumption nobody forecast or capped.",
+      "No inventory of which agents exist, who built them and what data they can reach.",
+      "Measuring AI cost by seats when the real cost is consumption."
+    ],
+    "service": "AI and Copilot spend health check, fractional tokenomics service",
+    "agents": "AI consumption agent, agent inventory agent",
+    "technology": "SAMPulse365 Copilot and token tracking"
+  },
+  {
+    "area": "AI and tokenomics",
+    "title": "AI cost across the business (tokenomics: managing the cost of AI usage)",
+    "gotchas": [
+      "Using the most capable, most expensive model for simple tasks.",
+      "AI spend with no chargeback, so no department owns it.",
+      "Duplicate AI subscriptions bought by different teams and on expenses.",
+      "No guardrails on token usage until the first big invoice."
+    ],
+    "service": "AI spend health check, then fractional tokenomics governance",
+    "agents": "AI consumption agent, expense scan agent",
+    "technology": "SAMPulse365 Azure OpenAI consumption and chargeback"
+  },
+  {
+    "area": "Microsoft",
+    "title": "Azure, Windows Server and SQL Server licensing",
+    "gotchas": [
+      "Not claiming Azure Hybrid Benefit for Windows Server and SQL Server licences you already own with Software Assurance.",
+      "Claiming it without active Software Assurance, and creating compliance exposure.",
+      "Licensing SQL Server in virtual machines without the four-core minimum per VM.",
+      "Falling short of your Microsoft Azure Consumption Commitment (MACC), or buying eligible Marketplace products elsewhere so they don't count toward it."
+    ],
+    "service": "Microsoft cost take-out review, FinOps service lead",
+    "agents": "Cloud commitment agent",
+    "technology": "SAMPulse365 MACC tracking and forecasting"
+  },
+  {
+    "area": "Audits",
+    "title": "A software publisher audit letter arrives",
+    "gotchas": [
+      "Replying before reading what your contract actually obliges you to provide.",
+      "Letting the auditor run their own scripts and own the data.",
+      "Treating a \"licence review\" or \"software asset review\" as informal and optional.",
+      "Accepting the first findings report. It is an opening position, not a final bill."
+    ],
+    "service": "Audit response triage, then fractional Head of ITAM as audit lead",
+    "agents": "Audit readiness agent",
+    "technology": "Your existing discovery data, validated"
+  },
+  {
+    "area": "Audits",
+    "title": "Oracle Java and Oracle Database",
+    "gotchas": [
+      "Oracle Java SE subscriptions priced on total employees, including contractors, not just people who use Java.",
+      "Running Oracle Database on VMware, where Oracle's partitioning policy can count every host a VM could move to.",
+      "Assuming Java bundled with other software covers any other use."
+    ],
+    "service": "Audit response triage, licensing position review",
+    "agents": "Software discovery agent",
+    "technology": "Intune and discovery data analysis"
+  },
+  {
+    "area": "Audits",
+    "title": "VMware after the Broadcom acquisition",
+    "gotchas": [
+      "Expecting support renewals on perpetual licences that are no longer offered.",
+      "Paying for a full bundle when you only use part of it.",
+      "Leaving the decision until the last month, with no time to consider alternatives."
+    ],
+    "service": "Renewal strategy as part of fractional leadership",
+    "agents": "Renewal watch agent",
+    "technology": "Contract and usage baseline"
+  },
+  {
+    "area": "Audits",
+    "title": "Fonts and creative software",
+    "gotchas": [
+      "Desktop font licences don't cover web, app, eBook or broadcast use.",
+      "Designers downloading fonts on personal accounts. Foundries actively scan websites and documents for unlicensed fonts.",
+      "Named-user Adobe or Autodesk licences shared between people or still assigned to leavers."
+    ],
+    "service": "Audit response triage, font licence clean-up",
+    "agents": "Leaver licence agent",
+    "technology": "Entra ID and application assignment data"
+  },
+  {
+    "area": "Outsourcing",
+    "title": "Outsourcing ITAM to an IT services provider",
+    "gotchas": [
+      "Outsourcing the work but not the accountability. Licence agreements and audit risk stay in your name.",
+      "Contracts with no ITAM KPIs, no data ownership and no exit data provision.",
+      "Paying per asset managed against an asset count nobody has checked.",
+      "No in-house expert to challenge the outsourcer, so you take their numbers on trust."
+    ],
+    "service": "Outsource transition and governance, fractional Head of ITAM as in-house client",
+    "agents": "Invoice and asset-count check agent",
+    "technology": "Independent baseline from your own Intune and Entra ID data"
+  },
+  {
+    "area": "Procurement and SaaS",
+    "title": "Buying software",
+    "gotchas": [
+      "Buying new licences when spare ones sit unassigned.",
+      "No single view of what you already own before a purchase is approved.",
+      "Accepting the first quote, with no benchmark."
+    ],
+    "service": "Fractional Head of ITAM for renewals and negotiation",
+    "agents": "Purchase request check agent",
+    "technology": "SAMPulse365 for Microsoft spare-licence position"
+  },
+  {
+    "area": "Procurement and SaaS",
+    "title": "Renewals and SaaS tail spend",
+    "gotchas": [
+      "No renewal calendar, so auto-renewals and 30, 60 and 90-day notice windows are missed.",
+      "Uncapped price rises accepted at renewal.",
+      "Several tools doing the same job across departments.",
+      "Shadow IT bought on expenses and credit cards, with no named business owner.",
+      "Buying a SaaS management platform before you know what you need. Your Intune and Cloud Access Security Broker (CASB) data is often enough to start."
+    ],
+    "service": "Tail-spend clean-up once or twice a year, renewal management as a service",
+    "agents": "Renewal watch agent, expense scan agent",
+    "technology": "Your existing Intune, CASB and finance data"
+  },
+  {
+    "area": "Hardware",
+    "title": "Laptops, leavers and device lifecycle",
+    "gotchas": [
+      "Leaver devices not recovered, or recovered and never re-used.",
+      "Logistics and return charges billed above contract rates.",
+      "Intune, the CMDB (Configuration Management Database) and the finance asset register all disagree.",
+      "Disposal without certified data-erasure evidence.",
+      "Lease-end penalties for late or incomplete returns."
+    ],
+    "service": "Fractional ITAM service lead for hardware asset management",
+    "agents": "Leaver device recovery agent, invoice check agent",
+    "technology": "Intune, Entra ID and HR leaver feed reconciled"
+  },
+  {
+    "area": "FinOps and cloud",
+    "title": "Cloud cost management (FinOps)",
+    "gotchas": [
+      "Reservations and savings plans bought, then left underused.",
+      "Untagged spend that can't be charged back to anyone.",
+      "FinOps reports produced every month that no budget holder acts on."
+    ],
+    "service": "Fractional FinOps service lead",
+    "agents": "Cloud commitment agent, monthly variance agent",
+    "technology": "SAMPulse365 for Azure and AI; native cloud cost tools"
+  },
+  {
+    "area": "ITAM tools",
+    "title": "ServiceNow and Flexera: the tool went in, the management didn't",
+    "gotchas": [
+      "The programme focused on process design and installing the tool, not on who runs it afterwards.",
+      "Software discovery never tuned, so installs are missed, duplicated or wrongly identified.",
+      "Licence entitlements never fully loaded, or not kept up to date as purchases and renewals happen.",
+      "Reconciliation left unmanaged, so licence positions drift and nobody trusts the reports.",
+      "Never set up properly, or set up and then left alone: either way the result is the same, an expensive tool producing unreliable numbers."
+    ],
+    "service": "Tool health review, then a fractional service lead to keep it running",
+    "agents": "Data tidy-up and bridging agent",
+    "technology": "Your ServiceNow or Flexera, with Intune, Entra ID and purchase data bridged in a way the business can sustain"
+  },
+  {
+    "area": "Resellers",
+    "title": "SAM reports from your reseller have gaps",
+    "gotchas": [
+      "Expecting comprehensive reports on all software purchased, then finding publishers, products or business units missing.",
+      "Discovery left unattended, so the usage side of the report is out of date or incomplete.",
+      "Licence positions built from purchase records alone, with no deployment data to compare against.",
+      "Assuming licence sales certifications for 20 publishers mean SAM service delivery experience. Selling licences and running SAM are different skills, and not every reseller has the in-house capability for both."
+    ],
+    "service": "Reporting baseline: start with the basics, then build up to the standard you need, working alongside your reseller",
+    "agents": "Data tidy-up and bridging agent, ITAM reporting agent",
+    "technology": "Your reseller's purchase data combined with your own discovery data"
+  },
+  {
+    "area": "Governance",
+    "title": "Setting up or rescuing an ITAM programme",
+    "gotchas": [
+      "Buying the tool before defining process and ownership.",
+      "Treating the CMDB as the asset register.",
+      "ServiceNow SAM or Snow licensed but never properly configured or maintained.",
+      "Reporting volumes, like devices and installs, instead of money saved and risk reduced.",
+      "ITAM depending on one person, so it stops when they leave."
+    ],
+    "service": "ITAM set-up programme, then fractional Head of ITAM",
+    "agents": "ITAM reporting agent",
+    "technology": "Your existing ITAM tools, made to work"
+  }
+]

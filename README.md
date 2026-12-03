@@ -29,8 +29,11 @@ npm run preview   # serve dist/ locally
 
 - The product is **365SAMPulse**. `npm run build` fails if the reversed spelling appears in `src/`.
 - Every agent named in a use case must exist in `agents.json` (checked at build).
-- Design: red `#FF4A1C`, black `#111111`, panel `#F3F1EF`; text on red is black; square corners, no shadows.
-- Fonts are self-hosted (fontsource), no Google Fonts call.
+- Design (design-refresh): Appstrato red `#FF4A1C` as the accent, ink `#1A1523`, warm white `#FFFBF8`,
+  deep navy `#0E1433` for dark sections (matches the 365SAMPulse app); rounded cards, soft shadows.
+  Text on red is dark ink. Tokens are at the top of `src/styles/global.css`.
+- Fonts are self-hosted (fontsource: Plus Jakarta Sans headings, Instrument Sans text), no Google Fonts call.
+- Product screenshots in `public/shots/` come from the 365SAMPulse demo tenant (Contoso). Never use client data.
 - Spell out abbreviations on first use on each page.
 - French and German are planned: add the locale in `astro.config.mjs`, then `src/i18n/<locale>.json`,
   `src/content/<locale>/` and `src/pages/<locale>/`.

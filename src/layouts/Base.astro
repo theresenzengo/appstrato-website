@@ -1,6 +1,5 @@
 ---
-import '@fontsource/sofia-sans-condensed/600.css';
-import '@fontsource/sofia-sans-condensed/800.css';
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
 import '@fontsource/instrument-sans/400.css';
 import '@fontsource/instrument-sans/500.css';
 import '@fontsource/instrument-sans/600.css';
@@ -39,6 +38,7 @@ const canonical = new URL(path, Astro.site);
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
   <meta property="og:url" content={canonical} />
+  <script is:inline>document.documentElement.classList.add('js')</script>
 </head>
 <body>
   <a class="skip" href="#main">{s.skip}</a>
@@ -67,8 +67,8 @@ const canonical = new URL(path, Astro.site);
   <footer class="band">
     <div class="in g4">
       <div>
-        <a class="logo" href="/" style="color:#f4efec;padding:0"><i></i>Appstrato</a>
-        <p style="margin-top:12px;color:#c9bfba">{s.footer.tagline}</p>
+        <a class="logo" href="/" style="padding:0"><i></i>Appstrato</a>
+        <p style="margin-top:14px;color:var(--navyMut)">{s.footer.tagline}</p>
       </div>
       <div>
         <h3>{s.footer.services}</h3>
@@ -84,13 +84,25 @@ const canonical = new URL(path, Astro.site);
       </div>
       <div>
         <h3>{s.footer.trust}</h3>
-        <span style="display:block;color:#c9bfba">{s.footer.gcloud}</span>
-        <span style="display:block;color:#c9bfba">{s.footer.cyber}</span>
-        <span style="display:block;color:#c9bfba">{s.footer.isv}</span>
+        <span style="display:block;color:var(--navyMut)">{s.footer.gcloud}</span>
+        <span style="display:block;color:var(--navyMut)">{s.footer.cyber}</span>
+        <span style="display:block;color:var(--navyMut)">{s.footer.isv}</span>
         <a href={MARKETPLACE_URL} rel="noopener" target="_blank">{s.footer.marketplace}</a>
       </div>
     </div>
     <div class="in legal"><span>© {new Date().getFullYear()} {s.footer.legal}</span><a href="/privacy">{s.footer.privacy}</a><a href={LINKEDIN_COMPANY_URL} rel="noopener" target="_blank">LinkedIn</a></div>
   </footer>
+  <script>
+    // Fade sections in as they scroll into view (CSS skips this when reduced motion is on).
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('main > .band:not(:first-child) > .in').forEach((el) => { el.classList.add('reveal'); io.observe(el); });
+    // Label stacked table cells on phones with their column heading.
+    document.querySelectorAll('table.stack').forEach((t) => {
+      const heads = [...t.querySelectorAll('thead th')].map((th) => th.textContent || '');
+      t.querySelectorAll('tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => td.setAttribute('data-l', heads[i] || '')));
+    });
+  </script>
 </body>
 </html>

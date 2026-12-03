@@ -1,9 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
 import { PRODUCT_URL, MARKETPLACE_URL } from "../config";
-// Sample figures for the illustrative dashboard (labelled as sample data on the page).
-const dep: [string, number][] = [["Finance", 1840], ["Engineering", 4210], ["Operations", 2650], ["HR", 620], ["Sales", 1390]];
-const mx = Math.max(...dep.map((d) => d[1]));
 ---
 <Base title="365SAMPulse: Microsoft commercial management for the AI era" description="See where your Microsoft 365, Copilot and Azure AI spend goes within minutes. Listed on the Azure Marketplace.">
   <div class="band">
@@ -16,12 +13,13 @@ const mx = Math.max(...dep.map((d) => d[1]));
         <div class="row"><a class="btn" href="/contact">Request a demo</a><a class="btn ghost" href={PRODUCT_URL}>Visit 365SAMPulse</a></div>
         <p class="small" style="margin-top:12px">Microsoft ISV (independent software vendor) partner, <a href={MARKETPLACE_URL} rel="noopener" target="_blank">listed on the Azure Marketplace</a></p>
       </div>
-      <div class="dash" aria-label="Sample 365SAMPulse dashboard">
-        <div class="kp"><div><span>Inactive seats</span><b>412</b></div><div><span>Copilot active use</span><b>38%</b></div><div><span>Renewal in</span><b>87 days</b></div></div>
-        <div style="font-weight:600;margin-bottom:4px">AI consumption by department, this month</div>
-        <div id="bars">{dep.map(([n, v]) => <div class="bar"><span>{n}</span><i style={`width:${(v / mx) * 100}%`}></i><span>£{v.toLocaleString("en-GB")}</span></div>)}</div>
-        <p style="font-size:13px;color:#c9bfba;margin:10px 0 0">Sample data for illustration.</p>
-      </div>
+      <figure class="shot">
+        <div class="win">
+          <div class="bar3" aria-hidden="true"><i></i><i></i><i></i><span>365SAMPulse · AI cost</span></div>
+          <img src="/shots/ai.jpg" width="1498" height="576" alt="365SAMPulse AI cost view: daily Azure AI spend over the last 30 days, with a spike to 267 dollars flagged on 17 November." />
+        </div>
+        <figcaption>Daily Azure AI spend with spikes flagged automatically. Demo tenant data.</figcaption>
+      </figure>
     </div>
   </div>
   <div class="band" style="padding-top:0">
@@ -35,6 +33,12 @@ const mx = Math.max(...dep.map((d) => d[1]));
         <div class="card"><h3>Chargeback</h3><p>Microsoft and AI costs allocated to departments, so budget holders see and own their spend.</p></div>
         <div class="card"><h3>Renewal notices</h3><p>Automated 90-day renewal notices and forecasts, so negotiations start with data and time on your side.</p></div>
       </div>
+      <div class="gallery">
+        <figure class="shot wide"><div class="win"><div class="bar3" aria-hidden="true"><i></i><i></i><i></i><span>365SAMPulse · Licences</span></div><img src="/shots/heat.jpg" width="1600" height="538" loading="lazy" alt="Licence assignment heatmap: assigned versus purchased licences for each Microsoft 365 product across five tenants." /></div><figcaption><b>Licence assignment heatmap.</b> Assigned against purchased licences, by product and tenant, so unused seats stand out.</figcaption></figure>
+        <figure class="shot"><div class="win"><div class="bar3" aria-hidden="true"><i></i><i></i><i></i><span>365SAMPulse · Partners</span></div><img src="/shots/health.jpg" width="1600" height="502" loading="lazy" alt="Tenant health matrix: health score, spend trend, waste and top action for each tenant." /></div><figcaption><b>Tenant health for partners.</b> Every customer tenant scored, with the next action and its value.</figcaption></figure>
+        <figure class="shot"><div class="win"><div class="bar3" aria-hidden="true"><i></i><i></i><i></i><span>365SAMPulse · Spend</span></div><img src="/shots/map.jpg" width="1600" height="478" loading="lazy" alt="Map of Microsoft spend by country, with a table of users, licences, spend and inactive users per country." /></div><figcaption><b>Where the spend is.</b> Microsoft cost by country and office, including what inactive users cost.</figcaption></figure>
+      </div>
+      <p class="small" style="margin-top:16px">Screens show the 365SAMPulse demo tenant (Contoso), not client data.</p>
     </div>
   </div>
   <div class="band dk" id="partners">

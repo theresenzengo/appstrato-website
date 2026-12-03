@@ -1,0 +1,14 @@
+{
+  "name": "appstrato-website-api",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Azure Static Web Apps managed functions for appstrato.com (contact form).",
+  "main": "src/functions/*.js",
+  "scripts": {
+    "start": "func start"
+  },
+  "dependencies": {
+    "@azure/communication-email": "^1.1.0",
+    "@azure/functions": "^4.0.0"
+  }
+}

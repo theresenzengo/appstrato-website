@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import { CONTACT_EMAIL } from "../config";
+// DRAFT for Steven's review before go-live.
+---
+<Base title="Privacy notice: Appstrato" description="How Appstrato uses the personal data you share through this website.">
+  <div class="band">
+    <div class="in" style="max-width:760px">
+      <h1>Privacy notice</h1>
+      <p class="lede">This notice explains what personal data this website collects, why, and what you can ask us to do with it.</p>
+
+      <h2>Who we are</h2>
+      <p>This website is run by Appstrato Ltd, a company registered in England and Wales (company number 13477584), whose registered office is at 20-22 Wenlock Road, London N1 7GU. Appstrato is the controller of the personal data described here. For any privacy question, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+
+      <h2>What we collect and why</h2>
+      <ul>
+        <li><b>Contact form.</b> Your name, organisation, work email, the type of organisation you are and your message. We use them only to reply to your enquiry and follow up on it. The legal basis is our legitimate interest in answering people who contact us, or taking steps at your request before a contract.</li>
+        <li><b>Email.</b> If you email us, we receive your email address and whatever you choose to include.</li>
+        <li><b>Booking a call.</b> Booking buttons open Microsoft Bookings, run by Microsoft on our behalf. The details you enter there are used to arrange and hold the call.</li>
+      </ul>
+      <p>We do not sell your data, use it for advertising, or add you to a mailing list without asking.</p>
+
+      <h2>Where it is kept</h2>
+      <p>Enquiries are delivered to our Microsoft 365 mailboxes through Microsoft Azure. Microsoft acts as our processor under its data protection terms. We keep enquiries for as long as we need them to deal with your request and any work that follows, then delete them.</p>
+
+      <h2>Cookies</h2>
+      <p>This website does not set cookies and does not use analytics or tracking. Fonts are served from our own site, not from a third party. If that changes, we will update this notice and ask for your consent where the law requires it.</p>
+      <p>Links to Microsoft Bookings, the Azure Marketplace, LinkedIn and sampulse365.com take you to other sites with their own privacy and cookie policies.</p>
+
+      <h2>Your rights</h2>
+      <p>Under UK data protection law you can ask to see the personal data we hold about you, have it corrected or deleted, restrict or object to how we use it, and receive a copy of it. Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. If you are unhappy with how we handle your data, you can complain to the Information Commissioner's Office (ICO) at <a href="https://ico.org.uk/make-a-complaint/" rel="noopener" target="_blank">ico.org.uk</a>.</p>
+
+      <p class="small">Last updated: December 2026.</p>
+    </div>
+  </div>
+</Base>

@@ -75,28 +75,24 @@
     "name": "Cloud commitment agent",
     "what": "Tracks Azure reservations, savings plans and your MACC (Microsoft Azure Consumption Commitment). Flags commitments running underused, and checks Azure Hybrid Benefit is only claimed where Software Assurance is active.",
     "uses": "Azure cost and usage data, Microsoft contracts, 365SAMPulse",
-    "outcome": "Commitments used in full, with no shortfall at year end",
-    "draft": true
+    "outcome": "Commitments used in full, with no shortfall at year end"
   },
   {
     "name": "Monthly variance agent",
     "what": "Explains each month's cloud and software spend against budget, by department, lists untagged spend nobody can be charged for, and sends each budget holder the lines they need to act on.",
     "uses": "Azure cost data, finance system, cost centres and tags",
-    "outcome": "Variances explained and owned, not just reported",
-    "draft": true
+    "outcome": "Variances explained and owned, not just reported"
   },
   {
     "name": "Software discovery agent",
     "what": "Finds where Oracle Java, Oracle Database and other high-risk software is installed: which version, which edition and on which hosts, including the virtual machines a database could move to.",
     "uses": "Intune, your discovery tools, virtualisation inventory",
-    "outcome": "A known position before a publisher asks",
-    "draft": true
+    "outcome": "A known position before a publisher asks"
   },
   {
     "name": "Leaver licence agent",
     "what": "Finds named-user licences for Adobe, Autodesk, font foundries and other publishers that are still assigned to leavers or shared between people, and prepares them for reclaim.",
     "uses": "HR leaver feed, Entra ID, application assignment data",
-    "outcome": "Named-user licences freed and audit exposure closed",
-    "draft": true
+    "outcome": "Named-user licences freed and audit exposure closed"
   }
 ]

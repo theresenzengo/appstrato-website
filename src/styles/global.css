@@ -136,6 +136,10 @@ input,textarea,select{font:16px "Instrument Sans",sans-serif;color:var(--ink);ba
 form label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
 form .ok{display:none;background:var(--acc);color:var(--accInk);padding:16px;margin-top:16px;font-weight:600}
 form.sent .ok{display:block}
+form.err .ok{background:var(--pan);color:var(--ink);border-left:6px solid var(--acc)}
+footer .legal{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:36px;padding-top:20px;border-top:1px solid #3a3533;font-size:14px;color:#c9bfba}
+footer .legal a{color:#c9bfba}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* cta + footer */
 .cta{background:var(--acc);color:var(--accInk)}
 .cta .btn{background:var(--accInk);color:#fff}

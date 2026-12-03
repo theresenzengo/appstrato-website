@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { BOOKINGS_URL, CONTACT_EMAIL, MARKETPLACE_URL } from "../config";
+import { BOOKINGS_URL, CONTACT_EMAIL, MARKETPLACE_URL, LINKEDIN_COMPANY_URL, LINKEDIN_STEVEN_URL } from "../config";
 import { useStrings } from "../i18n";
 const s = useStrings("en");
 ---
@@ -11,7 +11,7 @@ const s = useStrings("en");
         <h1>Start with a 30-minute conversation</h1>
         <p class="lede">Tell us what's happening: a renewal, an audit letter, an outsourcing decision, AI costs climbing. You'll speak to Steven directly, and you'll leave with at least one thing you can act on, whether or not we work together.</p>
         <div class="row" style="margin-bottom:24px"><a class="btn" href={BOOKINGS_URL} rel="noopener" target="_blank">Book a time with Steven</a><a class="btn ghost" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div>
-        <div class="card"><h3>Also find us on</h3><ul><li>UK Government G-Cloud 15 framework</li><li><a href={MARKETPLACE_URL} rel="noopener" target="_blank">Azure Marketplace (365SAMPulse)</a></li><li>LinkedIn: Appstrato and Steven's profile</li></ul></div>
+        <div class="card"><h3>Also find us on</h3><ul><li>UK Government G-Cloud 15 framework</li><li><a href={MARKETPLACE_URL} rel="noopener" target="_blank">Azure Marketplace (365SAMPulse)</a></li>{(LINKEDIN_COMPANY_URL || LINKEDIN_STEVEN_URL) && <li>LinkedIn: {LINKEDIN_COMPANY_URL && <a href={LINKEDIN_COMPANY_URL} rel="noopener" target="_blank">Appstrato</a>}{LINKEDIN_COMPANY_URL && LINKEDIN_STEVEN_URL && ' and '}{LINKEDIN_STEVEN_URL && <a href={LINKEDIN_STEVEN_URL} rel="noopener" target="_blank">Steven's profile</a>}</li>}</ul></div>
       </div>
       <form id="form" novalidate>
         <label for="f-name">{s.form.name}</label><input id="f-name" name="name" required autocomplete="name">
@@ -20,16 +20,39 @@ const s = useStrings("en");
         <label for="f-type">{s.form.type}</label>
         <select id="f-type" name="type">{s.form.types.map((o) => <option>{o}</option>)}</select>
         <label for="f-topic">{s.form.topic}</label><textarea id="f-topic" name="topic" rows="5"></textarea>
-        <div style="margin-top:18px"><button class="btn" type="submit">{s.form.send}</button></div>
-        <!-- TODO before go-live: wire to the Appstrato inbox or CRM, add spam protection, real success state. -->
-        <div class="ok" role="status">{s.form.notConnected}</div>
+        <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <p class="small" style="margin-top:14px">{s.form.privacyBefore}<a href="/privacy">{s.form.privacyLink}</a>{s.form.privacyAfter}</p>
+        <div style="margin-top:12px"><button class="btn" type="submit" data-send={s.form.send} data-sending={s.form.sending}>{s.form.send}</button></div>
+        <!-- Sends to /api/contact (api/src/functions/contact.js): contact inbox, copied to Steven. -->
+        <div class="ok" role="status" aria-live="polite"></div>
       </form>
     </div>
   </div>
 </Base>
 
-<script>
-  // Not connected yet: show the honest "nothing sent" message.
-  const form = document.getElementById('form') as HTMLFormElement;
-  form.addEventListener('submit', (e) => { e.preventDefault(); form.classList.add('sent'); });
+<script define:vars={{ sentMsg: s.form.sent, failedMsg: s.form.failed, invalidMsg: s.form.invalid }}>
+  // Posts the enquiry to /api/contact. The hidden "website" field and the fill time are spam checks.
+  const form = document.getElementById('form');
+  const button = form.querySelector('button[type=submit]');
+  const status = form.querySelector('.ok');
+  const opened = Date.now();
+  const show = (msg, ok) => { status.textContent = msg; form.classList.add('sent'); form.classList.toggle('err', !ok); };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) { show(invalidMsg, false); form.reportValidity(); return; }
+    const data = Object.fromEntries(new FormData(form));
+    data.elapsed = Date.now() - opened;
+    button.disabled = true; button.textContent = button.dataset.sending;
+    try {
+      const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.ok) throw new Error(json.error || String(res.status));
+      form.reset();
+      show(sentMsg, true);
+    } catch {
+      show(failedMsg, false);
+    } finally {
+      button.disabled = false; button.textContent = button.dataset.send;
+    }
+  });
 </script>

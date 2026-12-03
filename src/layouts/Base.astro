@@ -6,7 +6,7 @@ import '@fontsource/instrument-sans/500.css';
 import '@fontsource/instrument-sans/600.css';
 import '../styles/global.css';
 import { useStrings } from '../i18n';
-import { MARKETPLACE_URL } from '../config';
+import { BOOKINGS_URL, MARKETPLACE_URL, LINKEDIN_COMPANY_URL } from '../config';
 
 interface Props {
   title: string;
@@ -60,7 +60,7 @@ const canonical = new URL(path, Astro.site);
   <div class="band cta">
     <div class="in row" style="justify-content:space-between">
       <h2 style="margin:0">{s.cta.title}</h2>
-      <a class="btn" href="/contact">{s.cta.button}</a>
+      <a class="btn" href={BOOKINGS_URL} rel="noopener" target="_blank">{s.cta.button}</a>
     </div>
   </div>
 
@@ -90,7 +90,7 @@ const canonical = new URL(path, Astro.site);
         <a href={MARKETPLACE_URL} rel="noopener" target="_blank">{s.footer.marketplace}</a>
       </div>
     </div>
-    <!-- TODO before go-live: company number, registered address, privacy policy and cookie notice (CHECKLIST.md). -->
+    <div class="in legal"><span>© {new Date().getFullYear()} {s.footer.legal}</span><a href="/privacy">{s.footer.privacy}</a><a href={LINKEDIN_COMPANY_URL} rel="noopener" target="_blank">LinkedIn</a></div>
   </footer>
 </body>
 </html>

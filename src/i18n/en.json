@@ -24,6 +24,8 @@
     "gcloud": "G-Cloud 15 supplier",
     "cyber": "Cyber Essentials certified",
     "isv": "Microsoft ISV (independent software vendor) partner",
+    "legal": "Appstrato Ltd. Registered in England and Wales, company number 13477584. Registered office: 20-22 Wenlock Road, London N1 7GU.",
+    "privacy": "Privacy notice",
     "marketplace": "365SAMPulse listed on the Azure Marketplace"
   },
   "useCases": {
@@ -54,6 +56,12 @@
     ],
     "topic": "What's on your mind?",
     "send": "Send",
-    "notConnected": "Thanks. This form isn't connected yet, so nothing has been sent. Please email us or book a time directly."
+    "sending": "Sending...",
+    "sent": "Thanks, your message has been sent. We'll be in touch shortly.",
+    "failed": "Sorry, your message could not be sent. Please email contact@appstrato.com or book a time directly.",
+    "invalid": "Please add your name and a valid work email.",
+    "privacyBefore": "We use your details only to reply to you. See our ",
+    "privacyLink": "privacy notice",
+    "privacyAfter": "."
   }
 }

@@ -14,6 +14,5 @@ export const PRODUCT_URL = 'https://www.sampulse365.com';
 export const MARKETPLACE_URL =
   'https://marketplace.microsoft.com/en-us/product/appstratolimited1740411476044.365sampulse?tab=Overview';
 
-// TODO(Steven): LinkedIn URLs for the Appstrato company page and Steven's profile.
-export const LINKEDIN_COMPANY_URL = '';
-export const LINKEDIN_STEVEN_URL = '';
+export const LINKEDIN_COMPANY_URL = 'https://uk.linkedin.com/company/appstrato';
+export const LINKEDIN_STEVEN_URL = 'https://uk.linkedin.com/in/davisonsteven';

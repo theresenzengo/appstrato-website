@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import { BOOKINGS_URL } from "../config";
 ---
 <Base title="Appstrato: Fractional ITAM, SAM and FinOps with AI agents" description="Senior IT asset management leadership a few days a month, with AI agents doing the routine work. For organisations, outsourcers and IT resellers.">
   <div class="band hero">
@@ -10,7 +11,7 @@ import Base from "../layouts/Base.astro";
         </div>
         <div>
           <p class="lede">Appstrato sets up, governs and automates Software Asset Management (SAM), IT Asset Management (ITAM) and FinOps (cloud financial management) for organisations, outsourcers and IT resellers. Fractional specialists, our own Microsoft technology and AI agents built for your estate.</p>
-          <div class="row"><a class="btn" href="/contact">Book a 30-minute conversation</a><a class="btn ghost" href="/use-cases">See where ITAM goes wrong</a></div>
+          <div class="row"><a class="btn" href={BOOKINGS_URL} rel="noopener" target="_blank">Book a 30-minute conversation</a><a class="btn ghost" href="/use-cases">See where ITAM goes wrong</a></div>
         </div>
       </div>
       <div class="fig" id="curve" role="img" aria-label="Illustrative engagement: specialist days a month fall from 12 during set-up to 3 during governance, while the share of routine ITAM checks handled by AI agents rises to about 70 percent."><svg></svg></div>

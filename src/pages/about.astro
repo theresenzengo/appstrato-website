@@ -1,45 +1,105 @@
 ---
 import Base from "../layouts/Base.astro";
+import { BOOKINGS_URL } from "../config";
+// Copy supplied by Steven Davison (About_Appstrato.docx, Dec 2026).
 ---
-<Base title="About Steven Davison and Appstrato" description="25+ years in SAM and ITAM. ITIL SAM co-author, ISO 19770-1 contributor, FinOps Foundation-certified tool designer.">
+<Base title="About Appstrato: experienced ITAM leadership and intelligent automation" description="Fractional ITAM leadership led by Steven Davison: 25+ years in SAM, ITAM, Microsoft licensing and FinOps. ITIL SAM co-author and ISO/IEC 19770-1 contributor.">
   <div class="band">
     <div class="in g2" style="align-items:end">
       <div>
-        <h1>Meet Steven Davison, <span class="hl">Appstrato's founder</span></h1>
-        <p class="lede">Twenty-five years building SAM and ITAM: from software compliance at the Federation Against Software Theft, to founding a top-three global Microsoft SAM partner, to running FinOps and ITAM inside a FTSE 100 company.</p>
+        <span class="eyebrow"><i></i>About Appstrato</span>
+        <h1>Experienced ITAM leadership. <span class="hl">Intelligent automation.</span> Better control of software.</h1>
       </div>
-      <p class="quote">ITAM doesn't need more headcount. It needs experience at the right moments and automation for everything else.</p>
+      <div>
+        <p class="lede">Appstrato provides fractional IT Asset Management (ITAM) leadership and specialist services, supported by 365SAMPulse and a growing suite of AI-powered ITAM agents.</p>
+        <p class="lede">We help organisations take control of their software estate, improve licence compliance, reduce unnecessary expenditure and get more value from their technology investments.</p>
+        <p class="lede">Our approach combines senior industry experience with practical automation. You get experienced specialists when you need them, technology to handle the repeatable work, and clear accountability for delivering results.</p>
+      </div>
     </div>
   </div>
-  <div class="band" style="padding-top:0">
+
+  <div class="band">
     <div class="in g2">
+      <div>
+        <span class="tag">The experience behind Appstrato</span>
+        <h2>Steven Davison</h2>
+        <p class="mut" style="margin-top:-6px"><b>Lead Fractional ITAM Consultant</b></p>
+        <p>Steven brings more than 25 years of experience across Software Asset Management (SAM), ITAM, Microsoft licensing, cloud cost management and FinOps.</p>
+        <p>His career spans software compliance at the Federation Against Software Theft, building one of the world's leading Microsoft SAM partners, developing SAM technology and leading ITAM and FinOps within a FTSE 100 organisation.</p>
+        <p>Steven leads Appstrato's fractional ITAM engagements, bringing practical experience of building, operating and transforming ITAM functions across complex organisations.</p>
+
+        <h3 style="margin-top:36px">Industry contribution and standards</h3>
+        <p>Steven's experience extends beyond commercial ITAM delivery. He has contributed to the development of industry practices and international standards, including:</p>
+        <div class="card"><ul>
+          <li>Co-author of the ITIL Software Asset Management practice (ITIL SAM v3).</li>
+          <li>Contributor to ISO/IEC 19770-1, the international SAM standard, and member of the ISO SAM quality assurance team.</li>
+          <li>First FinOps Foundation-certified tool designer.</li>
+          <li>Former board member for Software Asset Management at the British Computer Society (BCS).</li>
+          <li>Former ITIL trainer.</li>
+        </ul></div>
+      </div>
       <div>
         <h2>Career</h2>
         <div class="tl">
-          <div><span class="yr">2023 to now</span><h3>Founder, Appstrato</h3><p>Built 365SAMPulse, now on the Azure Marketplace. Fractional ITAM leadership and AI agents for enterprise clients.</p></div>
-          <div><span class="yr">2022 to 2025</span><h3>Head of FinOps and IT Asset Management, SSE plc</h3><p>Ran FinOps and ITAM for one of the UK's largest energy companies.</p></div>
-          <div><span class="yr">2021 to 2022</span><h3>Head of Cloud and SaaS Control, KPMG UK</h3><p>Led cloud and SaaS (software as a service) cost management advisory.</p></div>
-          <div><span class="yr">2019 to 2021</span><h3>Global Director, Cloud Workflow and FinOps Platform, SoftwareONE</h3><p>Joined after SoftwareONE acquired SAMSentry, the SAM tool he built.</p></div>
-          <div><span class="yr">2009 to 2019</span><h3>Founder, Infraware</h3><p>Grew it into a top-three global Microsoft SAM partner with 26 staff worldwide. Sold in 2019.</p></div>
-          <div><span class="yr">1996 to 2005</span><h3>Federation Against Software Theft and FAST Consulting Services</h3><p>Built the FAST software compliance certification.</p></div>
+          <div><span class="yr">2023 to present</span><h3>Appstrato</h3><p>Established Appstrato to deliver a different model for ITAM: experienced fractional leadership, specialist services and technology-led automation. Developed 365SAMPulse, now available through the Microsoft Azure Marketplace.</p></div>
+          <div><span class="yr">2022 to 2025</span><h3>SSE plc</h3><p><b>Head of FinOps and IT Asset Management.</b> Led FinOps and ITAM activities within one of the UK's largest energy companies.</p></div>
+          <div><span class="yr">2021 to 2022</span><h3>KPMG UK</h3><p><b>Head of Cloud and SaaS Control.</b> Led cloud and SaaS cost management advisory.</p></div>
+          <div><span class="yr">2019 to 2021</span><h3>SoftwareONE</h3><p><b>Global Director, Cloud Workflow and FinOps Platform.</b> Joined following SoftwareONE's acquisition of SAMSentry, the SAM technology Steven had developed.</p></div>
+          <div><span class="yr">2009 to 2019</span><h3>Infraware</h3><p><b>Founder.</b> Built Infraware into a top-three global Microsoft SAM partner, employing 26 people worldwide. The business was sold in 2019.</p></div>
+          <div><span class="yr">1996 to 2005</span><h3>Federation Against Software Theft (FAST) and FAST Consulting Services</h3><p>Worked in software compliance and helped establish the FAST software compliance certification.</p></div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="in g2" style="align-items:center">
       <div>
-        <h2>Standards and industry</h2>
-        <div class="card" style="margin-bottom:20px"><ul>
-          <li>Co-author of the ITIL Software Asset Management practice (ITIL SAM v3)</li>
-          <li>Contributor to ISO/IEC 19770-1, the international SAM standard, and member of the ISO SAM quality assurance team</li>
-          <li>First FinOps Foundation-certified tool designer</li>
-          <li>Former board member for SAM at the British Computer Society (BCS)</li>
-          <li>Former ITIL trainer</li>
-        </ul></div>
-        <h2>Clients and partners</h2>
-        <p>Clients we've worked with include SSE plc, Allianz, Martin Braun and Oetker Collection. We partner with Microsoft and Xerox Global IT Services.</p>
-        <h2>The team</h2>
-        <p>Appstrato is backed by a small management team that has worked with Steven for over 20 years. This handful of senior people supports our fractional services and technology, across SAM service delivery, Microsoft licensing and software engineering. You'll meet the people who'll do the work before you sign anything.</p>
-        <h2>Why fractional</h2>
-        <p>SAM managed services haven't delivered the value they promised. Only a handful of global resellers and Big Four consultancies are recognised by industry analysts in this space, and licence resale on its own has never been enough to get real value from software.</p><p>Today, organisations run many times more commercial applications than they did a decade ago, and AI is reshaping the software landscape month by month. That calls for a fresh, sustainable model: senior specialists when you need them, automation for everything else, and someone who takes responsibility for getting the best value from your software.</p>
+        <h2>The people behind <span class="hl">the delivery</span></h2>
+        <p class="lede">Appstrato is supported by an experienced management and delivery team, many of whom have worked alongside Steven for more than 20 years.</p>
+        <p>Collectively, the team brings expertise across SAM service delivery, Microsoft licensing, ITAM operations and software engineering.</p>
       </div>
+      <p class="quote">We believe clients should know exactly who they are working with. You'll meet the senior people responsible for delivering your services before any engagement begins.</p>
+    </div>
+  </div>
+
+  <div class="band dk">
+    <div class="in">
+      <h2>Why <span class="hl">fractional ITAM?</span></h2>
+      <div class="g2">
+        <div>
+          <p class="lede">Traditional SAM and ITAM managed services have not always delivered the value organisations need.</p>
+          <p>Too often, businesses are left choosing between expensive consultancy engagements, large managed-service contracts or trying to manage increasingly complex software estates with limited internal resources.</p>
+        </div>
+        <div>
+          <p>Meanwhile, the software landscape continues to change. Cloud subscriptions, SaaS applications, complex licensing models and the rapid adoption of AI are creating new challenges for IT and procurement teams.</p>
+          <p><b>We believe there is a better way.</b> Appstrato combines three things:</p>
+        </div>
+      </div>
+      <div class="layers">
+        <div class="layer"><b>Experienced leadership</b>Access to senior ITAM specialists who understand the commercial, operational and technical challenges of managing software at scale.</div>
+        <div class="layer"><b>Intelligent automation</b>365SAMPulse and our developing portfolio of AI ITAM agents automate repeatable activities, improve visibility and support continuous management of the software estate.</div>
+        <div class="layer"><b>Accountability for outcomes</b>Practical advice, clear priorities and ongoing support focused on reducing risk, controlling costs and improving the value organisations get from their software.</div>
+      </div>
+      <p class="lede" style="margin-top:36px">You don't need a large permanent ITAM function or another expensive managed-service contract to get control of your software estate. You need the right experience, the right technology and a model that works for your organisation.</p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="in">
+      <h2>Clients and partners</h2>
+      <div class="g2">
+        <div><p class="mut">Our experience includes working with organisations such as</p><div class="marks"><span>SSE plc</span><span>Allianz</span><span>Martin Braun</span><span>Oetker Collection</span></div></div>
+        <div><p class="mut">We also work alongside technology and service partners, including</p><div class="marks"><span>Microsoft</span><span>Xerox Global IT Services</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" style="padding-top:0">
+    <div class="in" style="text-align:center">
+      <h2 style="font-size:clamp(34px,4.6vw,56px);margin-bottom:10px">High Trust. <span class="hl">Zero Conflicts.</span></h2>
+      <p class="lede" style="margin:0 auto 26px">Experienced ITAM leadership, supported by intelligent automation.</p>
+      <a class="btn" href={BOOKINGS_URL} rel="noopener" target="_blank">Talk to us about fractional ITAM</a>
     </div>
   </div>
 </Base>

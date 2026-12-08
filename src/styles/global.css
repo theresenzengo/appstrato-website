@@ -13,7 +13,7 @@
   --ink:light-dark(#1a1523,#f3f1f8);
   --mut:light-dark(#5b5566,#b5b1c4);
   --acc:#ff4a1c;
-  --brand:#ee7634;
+  --brand:var(--acc);
   --accDeep:light-dark(#c2370e,#ff7a52);
   --accTint:light-dark(#fff0ea,#2a1a1f);
   --accInk:#1a1523;

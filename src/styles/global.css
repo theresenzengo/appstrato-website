@@ -13,6 +13,7 @@
   --ink:light-dark(#1a1523,#f3f1f8);
   --mut:light-dark(#5b5566,#b5b1c4);
   --acc:#ff4a1c;
+  --brand:#ee7634;
   --accDeep:light-dark(#c2370e,#ff7a52);
   --accTint:light-dark(#fff0ea,#2a1a1f);
   --accInk:#1a1523;
@@ -53,7 +54,19 @@ a:hover{color:var(--accDeep)}
 header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 .nav{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:calc(1200px + 10vw);margin-inline:auto}
 .logo{font:800 22px/1 var(--head);letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto;color:var(--ink)}
-.logo i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#ff7a45,#ff4a1c 55%,#e8364f);display:block;box-shadow:0 4px 12px -4px rgba(255,74,28,.6)}
+.logoSvg{height:34px;width:auto;display:block;overflow:visible}
+.logoSvg .dots{fill:var(--brand)}
+.logoSvg circle{transform-box:fill-box;transform-origin:center;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.logo:hover .logoSvg circle{transform:scale(1.18)}
+.logo:hover .logoSvg circle:nth-child(2n){transition-delay:.05s}
+footer .logoSvg{height:36px}
+/* Intro: dots pop in one by one, then the wordmark slides out from behind them. */
+@media (prefers-reduced-motion:no-preference){
+  header .logoSvg circle{animation:dotIn .7s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.08s * var(--i))}
+  header .logoSvg .word{animation:wordIn .8s cubic-bezier(.22,1,.36,1) .35s both}
+}
+@keyframes dotIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes wordIn{from{opacity:0;transform:translateX(-14px);clip-path:inset(0 100% 0 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
 .links{display:flex;flex-wrap:wrap;gap:2px}
 .links a{text-decoration:none;padding:9px 13px;font-size:15px;font-weight:500;border-radius:999px;color:var(--mut);transition:background .2s,color .2s}
 .links a:hover{background:var(--accTint);color:var(--ink)}

@@ -5,6 +5,7 @@ import '@fontsource/instrument-sans/500.css';
 import '@fontsource/instrument-sans/600.css';
 import '../styles/global.css';
 import { useStrings } from '../i18n';
+import Logo from '../components/Logo.astro';
 import { BOOKINGS_URL, MARKETPLACE_URL, LINKEDIN_COMPANY_URL } from '../config';
 
 interface Props {
@@ -37,6 +38,7 @@ const ctaHl = ctaRest.join('. ');
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0e1433" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
@@ -47,7 +49,7 @@ const ctaHl = ctaRest.join('. ');
   <a class="skip" href="#main">{s.skip}</a>
   <header>
     <nav class="nav" aria-label={s.nav.label}>
-      <a class="logo" href="/"><i></i>Appstrato</a>
+      <a class="logo" href="/" aria-label="Appstrato home"><Logo /></a>
       <div class="links">
         {links.map((l) => (
           <a href={l.href} class={l.tech ? 'tech' : undefined} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
@@ -71,7 +73,7 @@ const ctaHl = ctaRest.join('. ');
   <footer class="band">
     <div class="in g4">
       <div>
-        <a class="logo" href="/" style="padding:0"><i></i>Appstrato</a>
+        <a class="logo" href="/" aria-label="Appstrato home"><Logo /></a>
         <p style="margin-top:14px;color:var(--navyMut)">{s.footer.tagline}</p>
       </div>
       <div>

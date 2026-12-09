@@ -24,10 +24,10 @@
   --navyMut:#aeb4d6;
   --glass:rgba(255,255,255,.06);
   --glassLine:rgba(255,255,255,.12);
-  --r:20px;
-  --rs:12px;
-  --shadow:0 1px 2px rgba(26,21,35,.04),0 10px 30px -10px rgba(26,21,35,.12);
-  --shadowLg:0 2px 4px rgba(26,21,35,.04),0 30px 60px -20px rgba(26,21,35,.28);
+  --r:8px;
+  --rs:6px;
+  --shadow:0 0 #0000;
+  --shadowLg:0 1px 3px rgba(16,24,40,.08);
   --head:"Plus Jakarta Sans Variable","Plus Jakarta Sans",system-ui,sans-serif;
   --body:"Instrument Sans",system-ui,sans-serif;
 }
@@ -37,10 +37,10 @@
 html{scroll-padding-top:90px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--head);font-weight:800;line-height:1.1;letter-spacing:-.025em;text-wrap:balance;margin:0 0 .45em}
-h1{font-size:clamp(36px,5.2vw,60px)}
-h2{font-size:clamp(28px,3.4vw,42px)}
-h3{font-size:21px;font-weight:700;letter-spacing:-.015em}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .45em}
+h1{font-size:clamp(34px,4.4vw,52px)}
+h2{font-size:clamp(26px,3vw,38px)}
+h3{font-size:21px}
 p{margin:0 0 1em;max-width:68ch}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{color:var(--accDeep)}
@@ -121,12 +121,12 @@ button.btn:disabled{opacity:.6;cursor:progress;transform:none}
 .tgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px 48px;align-items:center}
 .tl2{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:10px;letter-spacing:.01em}
 .marks{display:flex;flex-wrap:wrap;gap:10px 34px;align-items:center}
-.marks span{font:700 clamp(18px,2vw,23px)/1.1 var(--head);letter-spacing:-.02em;white-space:nowrap;color:color-mix(in srgb,var(--ink) 62%,transparent)}
+.marks span{font:700 clamp(18px,2vw,23px)/1.1 var(--head);letter-spacing:-.005em;white-space:nowrap;color:color-mix(in srgb,var(--ink) 62%,transparent)}
 
 /* credentials */
 .creds{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
 .creds div{padding:22px;border-radius:var(--r);background:var(--pan);border:1px solid var(--line);box-shadow:var(--shadow)}
-.creds b{display:block;font:800 21px/1.2 var(--head);letter-spacing:-.02em;margin-bottom:4px;color:var(--ink)}
+.creds b{display:block;font:700 21px/1.2 var(--head);letter-spacing:-.005em;margin-bottom:4px;color:var(--ink)}
 .creds b::before{content:"";display:block;width:28px;height:4px;border-radius:4px;background:linear-gradient(90deg,#ff4a1c,#e8364f);margin-bottom:14px}
 .creds span{font-size:14.5px;color:var(--mut)}
 
@@ -330,3 +330,20 @@ footer .legal a{color:var(--navyMut)}
 .skip:focus{left:16px}
 .cardlinks{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
 [hidden]{display:none !important}
+
+/* Corporate refinements (2026-12-09): flat cards with thin borders, no lift or glow shadows,
+   plain line icons instead of gradient tiles, credentials as a divided row. */
+.btn:not(.ghost),.btn:not(.ghost):hover{box-shadow:none}
+.btn:hover{transform:none}
+.card:hover{transform:none;box-shadow:none;border-color:color-mix(in srgb,var(--ink) 28%,transparent)}
+.dk .card:hover{border-color:rgba(255,255,255,.3)}
+.win,.agentCard,.cta .in{border-radius:var(--r)}
+.agentCard b{letter-spacing:-.005em}
+.creds{gap:24px 0}
+.creds div{background:none;border:0;border-left:1px solid var(--line);border-radius:0;box-shadow:none;padding:4px 24px}
+.creds b::before{content:none}
+.layer::before,.layer:nth-child(2)::before,.layer:nth-child(3)::before{width:44px;height:44px;border-radius:8px;box-shadow:none;border:1px solid var(--glassLine);background:rgba(255,255,255,.04) center/24px no-repeat}
+.layer:nth-child(1)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff7a52' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.7 3.1 2.4 3.5 5.2'/%3E%3C/svg%3E")}
+.layer:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff7a52' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='12' rx='1.5'/%3E%3Cpath d='M8 20h8M12 16v4'/%3E%3C/svg%3E")}
+.layer:nth-child(3)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff7a52' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1'/%3E%3C/svg%3E")}
+.agent h3::before{border-radius:8px;box-shadow:none;border:1px solid var(--line);background:var(--pan) center/20px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c2370e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1'/%3E%3C/svg%3E")}

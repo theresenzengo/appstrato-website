@@ -72,7 +72,7 @@ footer .logoSvg{height:36px}
 .links a:hover{background:var(--accTint);color:var(--ink)}
 .links a[aria-current=page]{background:var(--accTint);color:var(--accDeep)}
 .links a.tech{color:var(--ink)}
-.links a.tech::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:7px;vertical-align:1px;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+.links a.tech::before{content:none}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:8px;background:var(--ink);color:var(--bg);font:600 16px var(--body);text-decoration:none;border:0;cursor:pointer;box-shadow:0 8px 20px -8px rgba(26,21,35,.5);transition:transform .2s,box-shadow .2s,background .2s}

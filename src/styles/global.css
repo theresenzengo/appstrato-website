@@ -419,3 +419,24 @@ footer .legal a{color:var(--navyMut)}
 .tourCh b{display:block;font-size:14px;line-height:1.3}
 .tourCh time{font-size:13px;color:var(--accDeep);font-variant-numeric:tabular-nums}
 @media(max-width:900px){.tour{grid-template-columns:minmax(0,1fr)}}
+/* Frosted grey tiles (2026-12): translucent grey glass over soft vermilion/indigo glows,
+   hairline border, inner top highlight. Same structure in light and dark themes. */
+:root{
+  --tile:light-dark(rgba(238,237,243,.55),rgba(255,255,255,.045));
+  --tileLine:light-dark(rgba(26,21,35,.08),rgba(255,255,255,.09));
+  --tileHi:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.07));
+  --tileBlur:blur(18px) saturate(1.4);
+  --glowA:light-dark(rgba(255,74,28,.2),rgba(255,74,28,.16));
+  --glowB:light-dark(rgba(76,98,255,.2),rgba(76,98,255,.2));
+}
+.card,.uc,.agent,.tableCard{background:var(--tile);border:1px solid var(--tileLine);border-radius:16px;box-shadow:inset 0 1px 0 var(--tileHi),0 1px 2px rgba(16,24,40,.03);-webkit-backdrop-filter:var(--tileBlur);backdrop-filter:var(--tileBlur)}
+.card:hover{border-color:light-dark(rgba(26,21,35,.16),rgba(255,255,255,.18))}
+.dk .card,.layer{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.uc .help{background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.04));border:1px solid var(--tileLine)}
+/* Soft glows behind tile groups, so the glass has something to frost. */
+.g2:has(>.card),.g3:has(>.card),.g4:has(>.card),#ucList,#agentList,.in:has(>.tableCard){position:relative;isolation:isolate}
+.g2:has(>.card)::before,.g3:has(>.card)::before,.g4:has(>.card)::before,#ucList::before,#agentList::before,.in:has(>.tableCard)::before{content:"";position:absolute;inset:-6% 4%;z-index:-1;pointer-events:none;background:radial-gradient(360px 280px at 16% 22%,var(--glowA),transparent 70%),radial-gradient(400px 300px at 84% 78%,var(--glowB),transparent 70%);filter:blur(24px)}
+
+.in:has(>.tableCard)::before{inset:42% 2% -4%}
+/* Older Safari only understands the prefixed property (kept apart so the minifier keeps both). */
+@supports (-webkit-backdrop-filter:none) and (not (backdrop-filter:none)){.card,.uc,.agent,.tableCard{-webkit-backdrop-filter:var(--tileBlur)}}

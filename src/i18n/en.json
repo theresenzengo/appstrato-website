@@ -8,7 +8,9 @@
     "who": "Who we help",
     "about": "About",
     "technology": "Technology",
-    "contact": "Contact"
+    "contact": "Contact",
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme"
   },
   "cta": {
     "title": "Expertise when you need it. Automation for everything else.",

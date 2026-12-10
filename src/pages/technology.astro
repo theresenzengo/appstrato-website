@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import DotScene from "../components/DotScene.astro";
 import { PRODUCT_URL, MARKETPLACE_URL } from "../config";
 ---
 <Base title="365SAMPulse: Microsoft commercial management for the AI era" description="See where your Microsoft 365, Copilot and Azure AI spend goes within minutes. Listed on the Azure Marketplace.">
@@ -25,6 +26,7 @@ import { PRODUCT_URL, MARKETPLACE_URL } from "../config";
   <div class="band" style="padding-top:0">
     <div class="in">
       <h2>What it does</h2>
+      <DotScene scene="pulse" />
       <div class="g3">
         <div class="card"><h3>Licence intelligence</h3><p>Every Microsoft 365 licence matched to real usage. Inactive, duplicate and over-specified seats found and ranked by saving.</p></div>
         <div class="card"><h3>Copilot visibility</h3><p>Microsoft 365 Copilot seat usage by person and department, so you renew what's used and reassign what isn't.</p></div>

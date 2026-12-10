@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import DotScene from "../components/DotScene.astro";
 import allAgents from "../content/en/agents.json";
 import { useStrings } from "../i18n";
 const s = useStrings("en");
@@ -8,9 +9,12 @@ const agents = allAgents.filter((a: { draft?: boolean }) => !a.draft);
 ---
 <Base title="AI agents for IT asset management: Appstrato" description="Template AI agents that clean, normalise and report on your ITAM data from Intune, ServiceNow, Flexera and Snow. No data leaves your site.">
   <div class="band">
-    <div class="in g2" style="align-items:end">
+    <div class="in heroGrid">
+      <div>
       <h1>AI agents that do the work <span class="hl">your team doesn't have time for</span></h1>
       <p class="lede">Most ITAM teams spend their week on repetitive checks: who left, what's unused, what's due, what doesn't match. We build AI agents to do that work continuously, inside your own environment, drawing data from ServiceNow, Flexera, Intune, procurement systems and wherever else it lives, so your people spend their time on decisions.</p>
+      </div>
+      <DotScene scene="agents" />
     </div>
   </div>
   <div class="band" style="padding-top:0">

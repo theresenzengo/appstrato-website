@@ -6,6 +6,7 @@ import '@fontsource/instrument-sans/600.css';
 import '../styles/global.css';
 import { useStrings } from '../i18n';
 import Logo from '../components/Logo.astro';
+import Strata from '../components/Strata.astro';
 import { BOOKINGS_URL, MARKETPLACE_URL, LINKEDIN_COMPANY_URL } from '../config';
 
 interface Props {
@@ -67,6 +68,7 @@ const ctaHl = ctaRest.join('. ');
 
   {!noCta && <div class="band cta">
     <div class="in row" style="justify-content:space-between">
+      <Strata front={false} />
       <h2 style="margin:0">{ctaLead}. <span class="hl">{ctaHl}</span></h2>
       <a class="btn" href={BOOKINGS_URL} rel="noopener" target="_blank">{s.cta.button}</a>
     </div>

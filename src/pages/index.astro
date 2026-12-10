@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import DotScene from "../components/DotScene.astro";
 import { BOOKINGS_URL } from "../config";
 ---
 <Base title="Appstrato: Fractional ITAM, SAM and FinOps with AI agents" description="Senior IT asset management leadership a few days a month, with AI agents doing the routine work. For organisations, outsourcers and IT resellers.">
@@ -12,17 +13,7 @@ import { BOOKINGS_URL } from "../config";
         <p class="lede">Appstrato sets up, governs and automates Software Asset Management (SAM), IT Asset Management (ITAM) and FinOps (cloud financial management) for organisations, outsourcers and IT resellers. Fractional specialists, our own Microsoft technology and AI agents built for your estate.</p>
         <div class="row"><a class="btn" href={BOOKINGS_URL} rel="noopener" target="_blank">Book a 30-minute conversation</a><a class="btn ghost" href="/use-cases">See where ITAM goes wrong</a></div>
       </div>
-      <div class="stage">
-        <div class="win">
-          <div class="bar3" aria-hidden="true"><i></i><i></i><i></i><span>365SAMPulse</span></div>
-          <img src="/shots/health.jpg" width="1600" height="502" alt="365SAMPulse tenant health matrix: five tenants with health scores, spend trends, waste and the top action for each, such as reclaiming inactive licences." />
-        </div>
-        <div class="feed" aria-label="Examples of AI agents at work">
-          <div class="agentCard"><span class="ic" aria-hidden="true">↺</span><div><b>Leaver licence agent</b>14 licences from leavers ready to reclaim, about £<span data-count="3200">3,200</span> a year<br><span class="st wait" data-busy="Checking leavers against Entra ID">Awaiting your approval</span></div></div>
-          <div class="agentCard"><span class="ic" aria-hidden="true">✓</span><div><b>Invoice and asset-count check agent</b>Supplier invoice matched against <span data-count="1240">1,240</span> devices<br><span class="st" data-busy="Matching invoice lines">3 lines flagged for review</span></div></div>
-        </div>
-        <span class="note">Demo tenant and illustrative agent results</span>
-      </div>
+      <DotScene scene="hero" />
     </div>
   </div>
   <div class="band trust" style="padding-block:28px">
@@ -68,6 +59,7 @@ import { BOOKINGS_URL } from "../config";
     <div class="in">
       <h2>Three parts, <span class="hl">one practice</span></h2>
       <p class="lede">Every engagement combines people, technology and automation. You pay for expertise when you need it, not headcount when you don't.</p>
+      <DotScene scene="practice" />
       <div class="layers">
         <div class="layer"><b>Specialists</b>Fractional strategy, service and technology leads who have run SAM, ITAM and FinOps at enterprise scale. They set direction, negotiate, defend audits and govern your suppliers.</div>
         <div class="layer"><b>Technology</b>We enhance and build on the SAM and ITAM tools you already have, such as Intune, ServiceNow, Snow and Flexera, using our bespoke AI agents. Plus 365SAMPulse for Microsoft 365, Azure and AI cost.</div>

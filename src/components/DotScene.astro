@@ -1,0 +1,65 @@
+---
+// A dot-morphing illustration (scenes in src/scripts/dotScenes.ts), with a pause button and,
+// where useful, illustrative figures and caption steps that follow the animation.
+interface Props { scene: 'hero' | 'practice' | 'fractional' | 'agents' | 'who' | 'cases' | 'pulse' | 'career' }
+const { scene } = Astro.props;
+type Copy = { label: string; title?: string; steps?: [string, string][]; counters?: [string, string][]; note?: string };
+const copy: Copy = {
+  hero: {
+    label: 'Illustration: scattered licence, contract and device data gathers into one view, waste is highlighted and becomes a rising savings chart inside a shield.',
+    title: 'From scattered estate to measurable savings',
+    steps: [['Scattered estate', 'Data spread across separate systems'], ['Connected and audited', 'Idle seats and forgotten contracts found'], ['Measurable savings', 'Waste reclaimed, savings proven']],
+    counters: [['Unused seats', '14'], ['Licence compliance', '99%'], ['Annual savings', '£198k']],
+    note: 'Illustrative figures',
+  },
+  practice: { label: 'Illustration: specialists, technology and AI agents come together as one practice, shown as the Appstrato mark.' },
+  fractional: {
+    label: 'Illustration: a calendar where only a few days each month are lit, then a short fractional cost bar beside a tall full-time hire bar.',
+    title: 'How fractional works',
+    steps: [['Nobody owns it', 'Software spend without a clear owner'], ['A few days a month', 'Senior specialists when you need them'], ['A fraction of the cost', 'Compared with a full-time hire']],
+  },
+  agents: {
+    label: 'Illustration: data from Intune, Entra ID and ServiceNow flows into an agent that flags items, and a person approves each change.',
+    title: 'How an Appstrato agent works',
+    steps: [['Your data, as it is', 'Spread across the tools you already run'], ['Agents do the checks', 'Leavers, unused seats, renewals, mismatches'], ['You approve each change', 'Nothing changes without sign-off']],
+  },
+  who: {
+    label: 'Illustration: an office building, then a service provider connected to many clients, then a reseller partner connected to its customers.',
+    title: 'Who we work with',
+    steps: [['Organisations', 'With or without an ITAM team'], ['Outsourcers', 'Running ITAM for their clients'], ['IT resellers', 'Advising their customers on licensing']],
+  },
+  cases: {
+    label: 'Illustration: a chain with a broken link highlighted, which is then repaired.',
+    title: 'Where ITAM goes wrong',
+    steps: [['Hidden issues', 'Across tools, teams and contracts'], ['Where it breaks', 'Each gap has a cost'], ['Fixed for good', 'The right service, agent and technology']],
+  },
+  pulse: { label: 'Illustration: a 365SAMPulse health matrix for licences, Copilot, AI tokens, Azure and renewals; waste leaves the rows and stacks up as savings.' },
+  career: { label: "Illustration: Steven Davison's career timeline from FAST in 1996 through Infraware, SoftwareONE, KPMG and SSE plc to Appstrato in 2023." },
+}[scene];
+---
+<figure class={`dmFig dm-${scene}`} data-dscene={scene}>
+  <div class="dmStage">
+    <canvas class="dmorph" role="img" aria-label={copy.label}></canvas>
+    <button type="button" class="dmPause" data-dmpause aria-pressed="false" aria-label="Pause animation">
+      <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg>
+      <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9a.6.6 0 0 0 .9.5l7.2-4.5a.6.6 0 0 0 0-1L5.9 3a.6.6 0 0 0-.9.5z"/></svg>
+    </button>
+  </div>
+  {copy.counters && (
+    <div class="dmCount">
+      <dl>{copy.counters.map(([k, v], i) => <div><dt>{k}</dt><dd data-dmcount={i}>{v}</dd></div>)}</dl>
+      {copy.note && <span>{copy.note}</span>}
+    </div>
+  )}
+  {copy.title && (
+    <figcaption>
+      <span class="dmTitle">{copy.title}</span>
+      <ol class="dmSteps" data-dmsteps>{copy.steps!.map(([b, t]) => <li><b>{b}</b>{t}</li>)}</ol>
+    </figcaption>
+  )}
+</figure>
+
+<script>
+  import { mountAll } from '../scripts/dotScenes';
+  mountAll();
+</script>

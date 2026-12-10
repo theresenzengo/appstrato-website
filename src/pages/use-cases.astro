@@ -6,6 +6,9 @@ import { useStrings, fill } from "../i18n";
 const s = useStrings("en");
 const areas = [...new Set(useCases.map((u) => u.area))];
 const total = useCases.length;
+const perArea: Record<string, number> = Object.fromEntries(areas.map((a) => [a, useCases.filter((u) => u.area === a).length]));
+// Filters read busiest first; ties keep the order the use cases are written in.
+const chipAreas = [...areas].sort((a, b) => perArea[b] - perArea[a]);
 ---
 <Base title="Where ITAM goes wrong: Appstrato use cases" description="Common SAM, ITAM, Microsoft, AI and audit mistakes, and how to fix them.">
   <div class="band">
@@ -17,13 +20,21 @@ const total = useCases.length;
         </div>
         <DotScene scene="cases" />
       </div>
-      <div class="tools">
-        <div class="row" id="chips" role="group" aria-label={s.useCases.filterLabel}>
-          <button class="chip" type="button" aria-pressed="true" data-a="">{s.useCases.all}</button>
-          {areas.map((a) => <button class="chip" type="button" aria-pressed="false" data-a={a}>{a}</button>)}
+      <div class="card ucBar">
+        <div class="ucSearch">
+          <label for="q" class="vh">{s.useCases.search}</label>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="q" type="search" placeholder={s.useCases.searchPlaceholder}>
+          <span class="count" id="count" aria-live="polite" data-template={s.useCases.count} data-total={total}>{fill(s.useCases.count, { shown: total, total })}</span>
+        </div>
+        <div class="ucFilters">
+          <span class="ucLabel" id="chipsLabel">{s.useCases.filterLabel}</span>
+          <div class="ucChips" id="chips" role="group" aria-labelledby="chipsLabel">
+            <button class="chip" type="button" aria-pressed="true" data-a="">{s.useCases.all}<span class="n">{total}</span></button>
+            {chipAreas.map((a) => <button class="chip" type="button" aria-pressed="false" data-a={a}>{a}<span class="n">{perArea[a]}</span></button>)}
+          </div>
         </div>
       </div>
-      <div class="row"><label for="q" class="small" style="margin:0">{s.useCases.search}</label><input id="q" type="search" placeholder={s.useCases.searchPlaceholder}><span class="count" id="count" aria-live="polite" data-template={s.useCases.count} data-total={total}>{fill(s.useCases.count, { shown: total, total })}</span></div>
       <div id="ucList" style="margin-top:20px">
         {useCases.map((u) => (
           <article class="uc" data-area={u.area}>

@@ -440,7 +440,7 @@ footer .legal a{color:var(--navyMut)}
 .in:has(>.tableCard)::before{inset:42% 2% -4%}
 /* Bento grids (2026-12): tiles of different sizes that close every row.
    Spans come from source order (no dense packing, so reading and tab order match what is seen). */
-.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0 0;padding:0;list-style:none;position:relative;isolation:isolate}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px;margin-bottom:0;padding:0;list-style:none;position:relative;isolation:isolate}
 .bento>*{margin:0;display:flex;flex-direction:column;gap:12px;padding:26px}
 .bento>.w2{grid-column:span 2}
 .bento>.w3{grid-column:1/-1}
@@ -505,5 +505,26 @@ footer .legal a{color:var(--navyMut)}
   .bento>*,.bento>.w2,.bento>.w3,.bento>.t2{grid-column:auto;grid-row:auto}
   .agentT.w3{display:flex}
 }
+/* Tighter gutters between tiles; a bento that is also the page container stays centred. */
+.in.bento{margin-top:0}
+.g2:has(>.card),.g3:has(>.card),.g4:has(>.card),.layers{gap:12px}
+/* Use cases filter bar: one tidy panel, search and count on top, compact area filters with counts below. */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ucBar{margin:28px 0 16px;padding:0;display:flex;flex-direction:column}
+.ucSearch{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--tileLine);color:var(--mut)}
+.ucSearch svg{flex:none}
+.ucSearch #q{flex:1;max-width:none;min-height:40px;border:0;background:none;padding:0;box-shadow:none;font-size:16px}
+.ucSearch #q:focus{box-shadow:none}
+.ucSearch:focus-within{box-shadow:inset 0 -2px 0 var(--acc)}
+.ucSearch .count{margin:0;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ucFilters{display:flex;align-items:flex-start;gap:16px;padding:14px 20px}
+.ucLabel{flex:none;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding-top:8px}
+.ucChips{display:flex;flex-wrap:wrap;gap:6px}
+.ucChips .chip{min-height:34px;padding:0 10px 0 12px;font-size:14px;border:1px solid var(--tileLine);background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.04));display:inline-flex;align-items:center;gap:8px}
+.ucChips .chip:hover{border-color:light-dark(rgba(26,21,35,.3),rgba(255,255,255,.3))}
+.ucChips .chip .n{font-size:12px;min-width:20px;height:20px;padding:0 6px;border-radius:4px;display:inline-grid;place-items:center;background:light-dark(rgba(26,21,35,.06),rgba(255,255,255,.08));color:var(--mut);font-variant-numeric:tabular-nums}
+.ucChips .chip[aria-pressed=true]{background:var(--accTint);border-color:color-mix(in srgb,var(--acc) 45%,transparent);color:var(--accDeep)}
+.ucChips .chip[aria-pressed=true] .n{background:var(--acc);color:#fff}
+@media(max-width:700px){.ucFilters{flex-direction:column;gap:8px}.ucLabel{padding-top:0}.ucSearch{flex-wrap:wrap}.ucSearch .count{width:100%}}
 /* Older Safari only understands the prefixed property (kept apart so the minifier keeps both). */
 @supports (-webkit-backdrop-filter:none) and (not (backdrop-filter:none)){.card,.uc,.agent,.tableCard{-webkit-backdrop-filter:var(--tileBlur)}}

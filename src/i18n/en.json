@@ -63,5 +63,25 @@
     "privacyBefore": "We use your details only to reply to you. See our ",
     "privacyLink": "privacy notice",
     "privacyAfter": "."
+  },
+  "tour": {
+    "watch": "Watch the 5-minute tour",
+    "tag": "Product tour",
+    "title": "See it in five minutes",
+    "lede": "A narrated tour of the insight 365SAMPulse gives across licences, AI, contracts and compliance, and the reports it produces for each audience.",
+    "bar": "365SAMPulse · Product tour",
+    "chapters": "Chapters",
+    "jump": "Play from",
+    "noteBefore": "Recorded on the 365SAMPulse demo tenant (Contoso) with fictional data. Synthetic voice. Also at ",
+    "noteLink": "sampulse365.com/tour",
+    "noteAfter": ".",
+    "items": [
+      { "start": 13, "title": "Start from Home", "thumb": "chapter-0.jpg" },
+      { "start": 43, "title": "Licence insight", "thumb": "chapter-1.jpg" },
+      { "start": 80, "title": "AI and Copilot", "thumb": "chapter-2.jpg" },
+      { "start": 119, "title": "Contracts and costs", "thumb": "chapter-3.jpg" },
+      { "start": 194, "title": "Audit readiness", "thumb": "chapter-4.jpg" },
+      { "start": 209, "title": "Reports", "thumb": "chapter-5.jpg" }
+    ]
   }
 }

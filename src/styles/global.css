@@ -396,3 +396,17 @@ footer .legal a{color:var(--navyMut)}
 .dm-career{--dmW:100%;margin:0 0 20px}
 .dm-cases .dmorph{margin-top:8px}
 @media(max-width:760px){.dm-pulse{--dmW:100%}}
+/* Product tour (technology page): video with chapter list */
+.tourLink{margin:14px 0 0}
+.tourLink a{font-weight:600;color:var(--accDeep);text-decoration:none}
+.tourLink a:hover{text-decoration:underline}
+.tour{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start;margin-top:8px}
+.tour video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.tourCh{padding:16px}
+.tourCh h3{font-size:15px;margin:0 0 8px}
+.tourCh button{display:flex;align-items:center;gap:12px;width:100%;padding:6px;border:0;border-radius:6px;background:none;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.tourCh button:hover,.tourCh button[aria-current]{background:var(--accTint)}
+.tourCh img{width:84px;height:47px;object-fit:cover;border-radius:4px;flex:none;background:var(--line)}
+.tourCh b{display:block;font-size:14px;line-height:1.3}
+.tourCh time{font-size:13px;color:var(--accDeep);font-variant-numeric:tabular-nums}
+@media(max-width:900px){.tour{grid-template-columns:minmax(0,1fr)}}

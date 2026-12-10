@@ -10,6 +10,11 @@ export const CONTACT_EMAIL = 'contact@appstrato.com';
 /** 365SAMPulse product site (trial, sign-in). Stays separate from this site. */
 export const PRODUCT_URL = 'https://www.sampulse365.com';
 
+/** 365SAMPulse product tour (video, poster, chapter thumbnails), hosted on the product site so
+ *  there is one copy to maintain. No crossorigin on the <video>: plain src plays and seeks cross-origin.
+ *  A future Content-Security-Policy must allow media-src and img-src https://www.sampulse365.com. */
+export const TOUR_URL = `${PRODUCT_URL}/tour`;
+
 /** 365SAMPulse on the Microsoft Marketplace (copied from the app's src/config/marketplace.ts). */
 export const MARKETPLACE_URL =
   'https://marketplace.microsoft.com/en-us/product/appstratolimited1740411476044.365sampulse?tab=Overview';

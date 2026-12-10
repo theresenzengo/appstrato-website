@@ -1,7 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import DotScene from "../components/DotScene.astro";
-import { PRODUCT_URL, MARKETPLACE_URL } from "../config";
+import { PRODUCT_URL, MARKETPLACE_URL, TOUR_URL } from "../config";
+import { useStrings } from "../i18n";
+const t = useStrings("en").tour;
+const mmss = (n: number) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`;
 ---
 <Base title="365SAMPulse: Microsoft commercial management for the AI era" description="See where your Microsoft 365, Copilot and Azure AI spend goes within minutes. Listed on the Azure Marketplace.">
   <div class="band">
@@ -12,6 +15,7 @@ import { PRODUCT_URL, MARKETPLACE_URL } from "../config";
         <p class="lede">Commercial management for Microsoft, built for the AI era. Connect it and see where your Microsoft 365, Copilot and Azure AI money is going within minutes, at a fraction of the cost of traditional SAM technology.</p>
         <p>It's the engine behind our Microsoft services, and you can run it yourself.</p>
         <div class="row"><a class="btn" href="/contact">Request a demo</a><a class="btn ghost" href={PRODUCT_URL}>Visit 365SAMPulse</a></div>
+        <p class="tourLink"><a href="#tour">▶ {t.watch}</a></p>
         <p class="small" style="margin-top:12px">Microsoft ISV (independent software vendor) partner, <a href={MARKETPLACE_URL} rel="noopener" target="_blank">listed on the Azure Marketplace</a></p>
       </div>
       <figure class="shot">
@@ -23,6 +27,30 @@ import { PRODUCT_URL, MARKETPLACE_URL } from "../config";
       </figure>
     </div>
   </div>
+  <div class="band" style="padding-top:0" id="tour">
+    <div class="in">
+      <span class="tag">{t.tag}</span>
+      <h2>{t.title}</h2>
+      <p class="lede">{t.lede}</p>
+      <div class="tour" data-tour>
+        <div class="win">
+          <div class="bar3" aria-hidden="true"><i></i><i></i><i></i><span>{t.bar}</span></div>
+          <video controls preload="metadata" playsinline poster={`${TOUR_URL}/poster.jpg`} src={`${TOUR_URL}/365sampulse-tour.mp4`}></video>
+        </div>
+        <nav class="card tourCh" aria-label={t.chapters}>
+          <h3>{t.chapters}</h3>
+          {t.items.map((c) => (
+            <button type="button" data-start={c.start} aria-label={`${t.jump} ${mmss(c.start)}: ${c.title}`}>
+              <img src={`${TOUR_URL}/${c.thumb}`} width="84" height="47" alt="" loading="lazy" />
+              <span><b>{c.title}</b><time>{mmss(c.start)}</time></span>
+            </button>
+          ))}
+        </nav>
+      </div>
+      <p class="small" style="margin-top:14px">{t.noteBefore}<a href={TOUR_URL} rel="noopener" target="_blank">{t.noteLink}</a>{t.noteAfter}</p>
+    </div>
+  </div>
+
   <div class="band" style="padding-top:0">
     <div class="in">
       <h2>What it does</h2>
@@ -55,4 +83,22 @@ import { PRODUCT_URL, MARKETPLACE_URL } from "../config";
       <div class="card"><p class="price">£7,995 a year</p><p class="small">Licence and support, organisations up to 5,000 employees. Larger estates and partners: please ask.</p><a class="btn" href="/contact">Talk to us</a></div>
     </div>
   </div>
+
+<script>
+  // Chapter buttons jump the tour video; the chapter being watched is highlighted.
+  document.querySelectorAll<HTMLElement>('[data-tour]').forEach((box) => {
+    const video = box.querySelector('video');
+    const chapters = [...box.querySelectorAll<HTMLButtonElement>('button[data-start]')];
+    if (!video) return;
+    chapters.forEach((b) => b.addEventListener('click', () => {
+      video.currentTime = Number(b.dataset.start);
+      video.play().catch(() => {});
+    }));
+    video.addEventListener('timeupdate', () => {
+      let cur = -1;
+      chapters.forEach((b, i) => { if (video.currentTime >= Number(b.dataset.start)) cur = i; });
+      chapters.forEach((b, i) => b.toggleAttribute('aria-current', i === cur));
+    });
+  });
+</script>
 </Base>

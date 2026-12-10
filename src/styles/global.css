@@ -319,6 +319,8 @@ footer .legal a{color:var(--navyMut)}
 /* menu-bar booking button */
 .btn.sm{min-height:40px;padding:0 18px;font-size:15px}
 .navCta{margin-left:6px}
+@media(max-width:1200px){.nav{gap:8px 12px}.links a{padding:8px 9px;font-size:14.5px}}
+@media(max-width:1180px){.navCta{display:none}}
 @media(forced-colors:active){.hl{color:CanvasText;background:none}}
 
 @media(max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.uc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.uc .help{grid-column:1/-1}.heroGrid{grid-template-columns:minmax(0,1fr)}}

@@ -521,5 +521,16 @@ footer .legal a{color:var(--navyMut)}
 .ucChips .chip[aria-pressed=true]{background:var(--accTint);border-color:color-mix(in srgb,var(--acc) 45%,transparent);color:var(--accDeep)}
 .ucChips .chip[aria-pressed=true] .n{background:var(--acc);color:#fff}
 @media(max-width:700px){.ucFilters{flex-direction:column;gap:8px}.ucLabel,.ucFilters .count{padding-top:0;margin-left:0}}
+/* Bento "duo": one tall feature tile beside two wide ones. "zig": wide and narrow tiles alternate. */
+.bento>.card h3,.bento>.card p{margin:0}
+.bento>.card>a:last-child{margin-top:auto;font-weight:600}
+.duo>.t2 h3{font-size:24px}
+.duo>.t2 .price{margin-top:auto;font-size:44px}
+.zig>.w2 h3{font-size:22px}
+.zig>.w2 p{max-width:560px}
+.whoB>.card>b{margin-top:6px}
+.whoB>.w2 ul{columns:2;column-gap:32px;margin:0}
+.whoB>.w2 li{break-inside:avoid}
+@media(max-width:1000px){.whoB>.w2 ul{columns:1}}
 /* Older Safari only understands the prefixed property (kept apart so the minifier keeps both). */
 @supports (-webkit-backdrop-filter:none) and (not (backdrop-filter:none)){.card,.uc,.agent,.tableCard{-webkit-backdrop-filter:var(--tileBlur)}}

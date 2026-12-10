@@ -6,6 +6,15 @@ import { useStrings } from "../i18n";
 const s = useStrings("en");
 // Draft agents (awaiting Steven's approval) are kept out of the page.
 const agents = allAgents.filter((a: { draft?: boolean }) => !a.draft);
+// Bento rhythm, repeating: a wide tile then a narrow one, three narrow, a narrow then a wide, three narrow.
+// The last tile fills whatever is left of its row.
+const RHYTHM = ['w2 gA', '', '', '', '', '', 'w2 gB', '', '', ''];
+const shape = (i: number) => {
+  const r = RHYTHM[i % RHYTHM.length];
+  if (i < agents.length - 1) return r;
+  const used = agents.slice(0, i).reduce((n, _, j) => n + (RHYTHM[j % RHYTHM.length].includes('w2') ? 2 : 1), 0) % 3;
+  return used === 0 ? 'w3' : used === 1 ? 'w2' : r;
+};
 ---
 <Base title="AI agents for IT asset management: Appstrato" description="Template AI agents that clean, normalise and report on your ITAM data from Intune, ServiceNow, Flexera and Snow. No data leaves your site.">
   <div class="band">
@@ -41,9 +50,22 @@ const agents = allAgents.filter((a: { draft?: boolean }) => !a.draft);
   <div class="band" style="padding-top:0">
     <div class="in">
       <h2>Agents we build</h2>
-      <div id="agentList">
-        {agents.map((a) => (
-          <div class="agent"><div><h3>{a.name}</h3></div><div>{a.what}</div><div><b>{s.agents.uses}</b>{a.uses}<b style="margin-top:8px">{s.agents.outcome}</b>{a.outcome}</div></div>
+      <div id="agentList" class="bento agentsB">
+        {agents.map((a, i) => (
+          <div class={`card agentT ${shape(i)}`}>
+            <div class="agentMain"><h3>{a.name}</h3><p>{a.what}</p></div>
+            <div class="agentMeta">
+              <b>{s.agents.uses}</b>
+              <ul class="chips" role="list">{a.uses.split(/,\s*/).map((u: string) => <li>{u}</li>)}</ul>
+              <p class="out">{a.outcome}</p>
+            </div>
+            {i === 0 && (
+              <div class="approve" aria-hidden="true">
+                <div class="apCard"><div class="apHead"><b>{s.agents.ready}</b><span>{s.agents.awaiting}</span></div><div class="apBtns"><span class="apGo">{s.agents.approve}</span><span>{s.agents.review}</span></div></div>
+                <span class="apNote">{s.agents.illustrative}</span>
+              </div>
+            )}
+          </div>
         ))}
       </div>
     </div>

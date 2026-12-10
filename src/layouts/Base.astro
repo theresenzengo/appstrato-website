@@ -137,7 +137,7 @@ const ctaHl = ctaRest.join('. ');
       // Sections fade up.
       document.querySelectorAll('main > .band:not(:first-child) > .in').forEach((el) => { el.classList.add('reveal'); io.observe(el); });
       // Cards in a grid arrive one after another.
-      document.querySelectorAll<HTMLElement>('main .g2, main .g3, main .g4, main .creds, main .layers, main .gallery, main #agentList').forEach((g) => {
+      document.querySelectorAll<HTMLElement>('main .g2, main .g3, main .g4, main .creds, main .layers, main .gallery, main .bento').forEach((g) => {
         if (g.closest('.hero')) return;
         g.classList.add('stagger');
         [...g.children].forEach((c, i) => (c as HTMLElement).style.setProperty('--i', String(Math.min(i, 8))));

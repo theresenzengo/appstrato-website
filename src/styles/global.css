@@ -220,8 +220,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0
 .fcol.acc b{color:#fff}
 .farr{align-self:center;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accTint);color:var(--accDeep);font:700 20px/1 var(--body)}
 .agent{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) minmax(0,1fr);gap:24px;padding:24px 28px;margin-bottom:14px;border-radius:var(--r);background:var(--pan);border:1px solid var(--line);box-shadow:var(--shadow)}
-.agent h3{font-size:19px;margin:0;display:flex;gap:12px;align-items:flex-start}
-.agent h3::before{content:"";flex:none;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#5ea2ff,#3b5bff);box-shadow:0 8px 18px -8px rgba(59,91,255,.8)}
+.agent h3,.agentT h3{font-size:19px;margin:0;display:flex;gap:12px;align-items:flex-start}
+.agent h3::before,.agentT h3::before{content:"";flex:none;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#5ea2ff,#3b5bff);box-shadow:0 8px 18px -8px rgba(59,91,255,.8)}
 .agent b{display:block;font-size:13px;color:var(--mut);font-weight:600}
 
 /* timeline */
@@ -357,7 +357,7 @@ footer .legal a{color:var(--navyMut)}
 .layer:nth-child(1)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff7a52' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.7 3.1 2.4 3.5 5.2'/%3E%3C/svg%3E")}
 .layer:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff7a52' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='12' rx='1.5'/%3E%3Cpath d='M8 20h8M12 16v4'/%3E%3C/svg%3E")}
 .layer:nth-child(3)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff7a52' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1'/%3E%3C/svg%3E")}
-.agent h3::before{border-radius:8px;box-shadow:none;border:1px solid var(--line);background:var(--pan) center/20px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c2370e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1'/%3E%3C/svg%3E")}
+.agent h3::before,.agentT h3::before{border-radius:8px;box-shadow:none;border:1px solid var(--line);background:var(--pan) center/20px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c2370e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1'/%3E%3C/svg%3E")}
 
 /* Strata scene (closing call to action). Colours are read by the canvas script:
    --s1..--s4 bands back to front, --sf the front band (matches the strip below the hero),
@@ -438,5 +438,72 @@ footer .legal a{color:var(--navyMut)}
 .g2:has(>.card)::before,.g3:has(>.card)::before,.g4:has(>.card)::before,#ucList::before,#agentList::before,.in:has(>.tableCard)::before{content:"";position:absolute;inset:-6% 4%;z-index:-1;pointer-events:none;background:radial-gradient(360px 280px at 16% 22%,var(--glowA),transparent 70%),radial-gradient(400px 300px at 84% 78%,var(--glowB),transparent 70%);filter:blur(24px)}
 
 .in:has(>.tableCard)::before{inset:42% 2% -4%}
+/* Bento grids (2026-12): tiles of different sizes that close every row.
+   Spans come from source order (no dense packing, so reading and tab order match what is seen). */
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0 0;padding:0;list-style:none;position:relative;isolation:isolate}
+.bento>*{margin:0;display:flex;flex-direction:column;gap:12px;padding:26px}
+.bento>.w2{grid-column:span 2}
+.bento>.w3{grid-column:1/-1}
+.bento>.t2{grid-row:span 2}
+.bento::before{content:"";position:absolute;inset:-4% 2%;z-index:-1;pointer-events:none;background:radial-gradient(380px 300px at 14% 18%,var(--glowA),transparent 70%),radial-gradient(420px 320px at 86% 82%,var(--glowB),transparent 70%);filter:blur(24px)}
+.bento>.gA{background:radial-gradient(90% 70% at 0% 0%,light-dark(rgba(255,74,28,.10),rgba(255,74,28,.22)),transparent 65%),var(--tile)}
+.bento>.gB{background:radial-gradient(90% 80% at 100% 100%,light-dark(rgba(76,98,255,.10),rgba(76,98,255,.26)),transparent 65%),var(--tile)}
+.bento .tag{align-self:flex-start;margin:0}
+.bento .idx{font-size:12px;letter-spacing:.12em;color:var(--mut)}
+.bento .lbl{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 9px;border-radius:999px;margin-bottom:8px}
+/* Comparison tiles */
+.cmpT .was{margin:0;font-size:14.5px;color:var(--mut);display:flex;flex-direction:column;align-items:flex-start}
+.cmpT .was .lbl{border:1px solid var(--tileLine);color:var(--mut)}
+.cmpT .now{margin:4px 0 0;font:700 18px/1.4 var(--head);display:flex;flex-direction:column;align-items:flex-start}
+.cmpT .now .lbl{background:var(--acc);color:#fff;font-family:var(--body)}
+.cmpT.w2 .now{font-size:22px}
+/* Offer tiles */
+.offer h3{margin:0}
+.offer .price{margin:0}
+.offer ul{margin-top:4px}
+.offer.t2 .price{font-size:44px}
+.prog ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0;margin-top:8px}
+.prog li{list-style:none;margin:0;padding-top:14px;position:relative;font-size:15px}
+.prog li::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;border-radius:2px;background:var(--acc)}
+.prog li:nth-child(n+3)::before{background:#6f7fff}
+.days{margin-top:auto;padding:14px 16px;border-radius:12px;background:light-dark(rgba(255,255,255,.55),rgba(0,0,0,.22));border:1px solid var(--tileLine)}
+.daysHead,.daysKey{display:flex;justify-content:space-between;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.daysHead b{color:var(--accDeep)}
+.daysKey{text-transform:none;letter-spacing:0;margin-top:6px}
+.daysBar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:8px}
+.daysBar i{height:10px;border-radius:3px;background:color-mix(in srgb,var(--acc) 45%,transparent)}
+.daysBar i.on{background:var(--acc)}
+/* Agent tiles */
+.agentT h3{font-size:18px}
+.agentT .agentMain p{margin:8px 0 0;font-size:15px;color:var(--mut)}
+.agentT .agentMeta{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.agentT .agentMeta b{font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.bento .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.chips li{font-size:12.5px;padding:3px 10px;border-radius:999px;border:1px solid var(--tileLine);background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.04));margin:0}
+.chips li::marker{content:none}
+.agentT .out{margin:2px 0 0;font-weight:600;color:var(--accDeep)}
+.agentT.w2,.agentT.w3{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 32px;align-items:start}
+.agentT.w2 .agentMeta,.agentT.w3 .agentMeta{margin-top:0}
+.agentT.w2 h3,.agentT.w3 h3{font-size:21px}
+.approve{grid-column:1/-1;display:flex;flex-direction:column;gap:6px}
+.apCard{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:light-dark(rgba(255,255,255,.7),rgba(0,0,0,.25));border:1px solid var(--tileLine)}
+.apHead{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;font-size:14px}
+.apHead span{color:light-dark(#8a5a00,#ffcf7a);font-weight:600}
+.apBtns{display:flex;gap:8px;font-size:13px}
+.apBtns span{padding:5px 12px;border-radius:8px;border:1px solid var(--tileLine)}
+.apBtns .apGo{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.apNote{font-size:12px;color:var(--mut)}
+@media(max-width:1000px){
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bento>.w2,.bento>.t2{grid-column:auto;grid-row:auto}
+  .bento>:last-child:nth-child(odd){grid-column:1/-1}
+  .agentT.w2{display:flex}
+  .prog ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .bento{grid-template-columns:minmax(0,1fr)}
+  .bento>*,.bento>.w2,.bento>.w3,.bento>.t2{grid-column:auto;grid-row:auto}
+  .agentT.w3{display:flex}
+}
 /* Older Safari only understands the prefixed property (kept apart so the minifier keeps both). */
 @supports (-webkit-backdrop-filter:none) and (not (backdrop-filter:none)){.card,.uc,.agent,.tableCard{-webkit-backdrop-filter:var(--tileBlur)}}

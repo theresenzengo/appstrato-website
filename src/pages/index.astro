@@ -1,4 +1,6 @@
 ---
+import { useStrings } from "../i18n";
+const s = useStrings("en");
 import Base from "../layouts/Base.astro";
 import DotScene from "../components/DotScene.astro";
 import { BOOKINGS_URL } from "../config";
@@ -40,18 +42,13 @@ import { BOOKINGS_URL } from "../config";
     <div class="in">
       <h2>There is a <span class="hl">better way</span> to run ITAM</h2>
       <p class="lede">Whether you already have an established SAM or ITAM team or nobody owns it yet, the challenge is the same: software, cloud and AI estates are growing faster than any team can keep up with. We help existing teams get more out of their time, and give organisations without one a way to start: senior expertise at the right moments, the technology you already own working harder, and automation doing the repetitive checks.</p>
-      <div class="scroll tableCard">
-      <table class="stack">
-        <thead><tr><th>The usual approach</th><th>The Appstrato approach</th></tr></thead>
-        <tbody>
-          <tr><td>Stretch the same team across more software, cloud and AI every year</td><td class="new">Senior fractional support alongside your team, a set number of days a month, scaled up or down as needed</td></tr>
-          <tr><td>Buy a big tool first and hope adoption follows</td><td class="new">Process and ownership first, then the tools you already own, plus 365SAMPulse for Microsoft</td></tr>
-          <tr><td>Analysts building monthly reports by hand</td><td class="new">AI agents that report, reclaim and alert continuously, with a person approving every change</td></tr>
-          <tr><td>Outsource ITAM and lose control of it</td><td class="new">Outsource the day-to-day work, keep an expert in-house client who holds the supplier to account</td></tr>
-          <tr><td>Reports that stop at what was bought</td><td class="new">Ongoing, contextual reporting on what's used, what it costs and what to do next</td></tr>
-        </tbody>
-      </table>
-      </div>
+      <ul class="bento cmp" role="list">
+        <li class="card cmpT w2 gA"><span class="idx">(01)</span><p class="was"><span class="lbl">{s.compare.before}</span><s>Stretch the same team across more software, cloud and AI every year</s></p><p class="now"><span class="lbl">{s.compare.after}</span>Senior fractional support alongside your team, a set number of days a month, scaled up or down as needed</p></li>
+        <li class="card cmpT"><span class="idx">(02)</span><p class="was"><span class="lbl">{s.compare.before}</span><s>Buy a big tool first and hope adoption follows</s></p><p class="now"><span class="lbl">{s.compare.after}</span>Process and ownership first, then the tools you already own, plus 365SAMPulse for Microsoft</p></li>
+        <li class="card cmpT"><span class="idx">(03)</span><p class="was"><span class="lbl">{s.compare.before}</span><s>Analysts building monthly reports by hand</s></p><p class="now"><span class="lbl">{s.compare.after}</span>AI agents that report, reclaim and alert continuously, with a person approving every change</p></li>
+        <li class="card cmpT"><span class="idx">(04)</span><p class="was"><span class="lbl">{s.compare.before}</span><s>Outsource ITAM and lose control of it</s></p><p class="now"><span class="lbl">{s.compare.after}</span>Outsource the day-to-day work, keep an expert in-house client who holds the supplier to account</p></li>
+        <li class="card cmpT gB"><span class="idx">(05)</span><p class="was"><span class="lbl">{s.compare.before}</span><s>Reports that stop at what was bought</s></p><p class="now"><span class="lbl">{s.compare.after}</span>Ongoing, contextual reporting on what's used, what it costs and what to do next</p></li>
+      </ul>
     </div>
   </div>
 

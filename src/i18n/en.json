@@ -44,7 +44,9 @@
     "emptyLink": "ask us directly",
     "emptyAfter": "."
   },
-  "agents": { "uses": "Uses", "outcome": "Outcome" },
+  "agents": { "uses": "Uses", "outcome": "Outcome", "ready": "Reassignments ready", "awaiting": "Awaiting approval", "approve": "Approve", "review": "Review", "illustrative": "Illustrative example" },
+  "compare": { "before": "Before", "after": "With Appstrato" },
+  "fractional": { "days": "Days a month", "daysRange": "2 to 8", "minimum": "Minimum 2", "flex": "Up to 8 as needed" },
   "form": {
     "name": "Name",
     "org": "Organisation",

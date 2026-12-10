@@ -80,12 +80,12 @@
     "noteLink": "sampulse365.com/tour",
     "noteAfter": ".",
     "items": [
-      { "start": 13, "title": "Start from Home", "thumb": "chapter-0.jpg" },
-      { "start": 43, "title": "Licence insight", "thumb": "chapter-1.jpg" },
-      { "start": 80, "title": "AI and Copilot", "thumb": "chapter-2.jpg" },
-      { "start": 119, "title": "Contracts and costs", "thumb": "chapter-3.jpg" },
-      { "start": 194, "title": "Audit readiness", "thumb": "chapter-4.jpg" },
-      { "start": 209, "title": "Reports", "thumb": "chapter-5.jpg" }
+      { "start": 12, "title": "Start from Home", "thumb": "chapter-0.jpg" },
+      { "start": 44, "title": "Licence insight", "thumb": "chapter-1.jpg" },
+      { "start": 87, "title": "AI and Copilot", "thumb": "chapter-2.jpg" },
+      { "start": 127, "title": "Contracts and costs", "thumb": "chapter-3.jpg" },
+      { "start": 213, "title": "Audit readiness", "thumb": "chapter-4.jpg" },
+      { "start": 230, "title": "Reports", "thumb": "chapter-5.jpg" }
     ]
   }
 }

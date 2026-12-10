@@ -429,7 +429,7 @@ footer .legal a{color:var(--navyMut)}
   --glowA:light-dark(rgba(255,74,28,.2),rgba(255,74,28,.16));
   --glowB:light-dark(rgba(76,98,255,.2),rgba(76,98,255,.2));
 }
-.card,.uc,.agent,.tableCard{background:var(--tile);border:1px solid var(--tileLine);border-radius:16px;box-shadow:inset 0 1px 0 var(--tileHi),0 1px 2px rgba(16,24,40,.03);-webkit-backdrop-filter:var(--tileBlur);backdrop-filter:var(--tileBlur)}
+.card,.uc,.agent,.tableCard{background:var(--tile);border:1px solid var(--tileLine);border-radius:var(--r);box-shadow:inset 0 1px 0 var(--tileHi),0 1px 2px rgba(16,24,40,.03);-webkit-backdrop-filter:var(--tileBlur);backdrop-filter:var(--tileBlur)}
 .card:hover{border-color:light-dark(rgba(26,21,35,.16),rgba(255,255,255,.18))}
 .dk .card,.layer{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
 .uc .help{background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.04));border:1px solid var(--tileLine)}
@@ -466,7 +466,7 @@ footer .legal a{color:var(--navyMut)}
 .prog li{list-style:none;margin:0;padding-top:14px;position:relative;font-size:15px}
 .prog li::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;border-radius:2px;background:var(--acc)}
 .prog li:nth-child(n+3)::before{background:#6f7fff}
-.days{margin-top:auto;padding:14px 16px;border-radius:12px;background:light-dark(rgba(255,255,255,.55),rgba(0,0,0,.22));border:1px solid var(--tileLine)}
+.days{margin-top:auto;padding:14px 16px;border-radius:var(--rs);background:light-dark(rgba(255,255,255,.55),rgba(0,0,0,.22));border:1px solid var(--tileLine)}
 .daysHead,.daysKey{display:flex;justify-content:space-between;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
 .daysHead b{color:var(--accDeep)}
 .daysKey{text-transform:none;letter-spacing:0;margin-top:6px}
@@ -486,7 +486,7 @@ footer .legal a{color:var(--navyMut)}
 .agentT.w2 .agentMeta,.agentT.w3 .agentMeta{margin-top:0}
 .agentT.w2 h3,.agentT.w3 h3{font-size:21px}
 .approve{grid-column:1/-1;display:flex;flex-direction:column;gap:6px}
-.apCard{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:light-dark(rgba(255,255,255,.7),rgba(0,0,0,.25));border:1px solid var(--tileLine)}
+.apCard{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 14px;border-radius:var(--rs);background:light-dark(rgba(255,255,255,.7),rgba(0,0,0,.25));border:1px solid var(--tileLine)}
 .apHead{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;font-size:14px}
 .apHead span{color:light-dark(#8a5a00,#ffcf7a);font-weight:600}
 .apBtns{display:flex;gap:8px;font-size:13px}
